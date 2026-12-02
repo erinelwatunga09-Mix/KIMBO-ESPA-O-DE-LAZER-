@@ -377,7 +377,7 @@ footer small{display:block;opacity:.75;margin-top:.3rem}
     </aside>
   </div>
   <div class="wrap" style="padding-bottom:3rem">
-    <div class="gallery"><figure class="scene sc-bar" style="margin:0"><img data-src-img="bar-2" alt="Cocktails coloridos com frutas e hortelã" loading="lazy"><span class="tag">Cocktails da casa</span></figure><figure class="scene sc-bar" style="margin:0"><img data-src-img="bar-1" alt="Bebidas geladas no bar" loading="lazy"><span class="tag">Bebidas geladas</span></figure></div>
+    <div class="gallery"><figure class="scene sc-bar" style="margin:0"><img data-src-img="bar-2" alt="Cocktails coloridos com frutas e hortelã" loading="lazy"><span class="tag">Cocktails da casa</span></figure><figure class="scene sc-bar" style="margin:0"><img data-src-img="bar-1" alt="Bebidas geladas no bar" loading="lazy"><span class="tag">Bebidas geladas</span></figure><figure class="scene sc-bar" style="margin:0;background:#fff"><img data-src-img="bar-3" alt="Milkshake de chocolate com gelado e pedaços de chocolate" style="object-fit:contain" loading="lazy"><span class="tag">Milkshake de chocolate</span></figure><figure class="scene sc-bar" style="margin:0;background:#fff"><img data-src-img="bar-4" alt="Sumo de ananás com fruta fresca" style="object-fit:contain" loading="lazy"><span class="tag">Sumo de ananás</span></figure><figure class="scene sc-bar" style="margin:0;background:#10191c"><img data-src-img="bar-5" alt="Sumo de laranja gelado com rodelas de laranja" style="object-fit:contain" loading="lazy"><span class="tag">Sumo de laranja</span></figure></div>
     <div class="sv-more"><a class="btn btn-line" href="#inicio">← Voltar à página inicial</a><a class="btn btn-line" href="#servicos">Todos os serviços</a><a class="btn btn-line btn-sm" href="#servico-piscina">Piscina</a><a class="btn btn-line btn-sm" href="#servico-salao">Salão de festas</a></div>
   </div>
 </div>
@@ -483,7 +483,7 @@ footer small{display:block;opacity:.75;margin-top:.3rem}
 <div class="toast" id="toast" hidden></div>
 
 <script>
-var IMG={"bar-1":"img/bar-1.jpg","bar-2":"img/bar-2.jpg","piscina-1":"img/piscina-1.jpg","piscina-2":"img/piscina-2.jpg","salao-1":"img/salao-1.jpg","salao-2":"img/salao-2.jpg"};
+var IMG={"bar-1":"img/bar-1.jpg","bar-2":"img/bar-2.jpg","piscina-1":"img/piscina-1.jpg","piscina-2":"img/piscina-2.jpg","salao-1":"img/salao-1.jpg","salao-2":"img/salao-2.jpg","bar-3":"img/bar-3.jpg","bar-4":"img/bar-4.jpg","bar-5":"img/bar-5.jpg"};
 var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.imgs")||"{}");for(var k in o)if(ORIG[k])IMG[k]=o[k]}catch(e){}
 [].forEach.call(document.querySelectorAll("img[data-src-img]"),function(i){i.src=IMG[i.getAttribute("data-src-img")]});
 (function(){
@@ -514,13 +514,16 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
     {c:'sc-hall',t:'Salão de festas',img:IMG['salao-1'],k:'salao-1',pos:'50% 35%'},
     {c:'sc-deck',t:'Mesas para casamentos',img:IMG['salao-2'],k:'salao-2',pos:'50% 60%'},
     {c:'sc-night',t:'Bebidas geladas',img:IMG['bar-1'],k:'bar-1',pos:'50% 35%'},
+    {c:'sc-bar',t:'Milkshake de chocolate',img:IMG['bar-3'],k:'bar-3',fit:1,bg:'#fff'},
+    {c:'sc-bar',t:'Sumo de ananás',img:IMG['bar-4'],k:'bar-4',fit:1,bg:'#fff'},
+    {c:'sc-bar',t:'Sumo de laranja',img:IMG['bar-5'],k:'bar-5',fit:1,bg:'#10191c'},
     {c:'sc-pool',t:'Piscina com bar',img:IMG['piscina-2'],k:'piscina-2',w:1}
   ];
   function attr(s){return esc(s).replace(/"/g,'&quot;')}
-  function art(t){return t.img?'<img src="'+t.img+'" alt="'+attr(t.t)+'"'+(t.pos?' style="object-position:'+t.pos+'"':'')+' loading="lazy">':'<svg class="fig">'+t.f+'</svg>'}
+  function art(t){return t.img?'<img src="'+t.img+'" alt="'+attr(t.t)+'"'+((t.pos||t.fit)?' style="'+(t.pos?'object-position:'+t.pos+';':'')+(t.fit?'object-fit:contain':'')+'"':'')+' loading="lazy">':'<svg class="fig">'+t.f+'</svg>'}
   var extras=store.get('extras',[]);
   function toTile(e){return {c:'sc-deck',t:e.t,img:e.src}}
-  function galleryHTML(list){return list.map(function(t){return '<figure class="scene '+t.c+(t.w?' wide':'')+'" style="margin:0">'+art(t)+'<span class="tag">'+esc(t.t)+'</span></figure>'}).join('')}
+  function galleryHTML(list){return list.map(function(t){return '<figure class="scene '+t.c+(t.w?' wide':'')+'" style="margin:0'+(t.bg?';background:'+t.bg:'')+'">'+art(t)+'<span class="tag">'+esc(t.t)+'</span></figure>'}).join('')}
   function renderGallery(){$('#gal-full').innerHTML=galleryHTML(tiles.concat(extras.map(toTile)))}
   function saveExtras(list){extras=list;mem.extras=list;try{localStorage.setItem('kimbo.extras',JSON.stringify(list));return true}catch(e){return false}}
   function shrink(file,mx,q){return new Promise(function(res){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,(mx||1200)/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);try{res(c.toDataURL('image/jpeg',q||0.8))}catch(e){res(null)}};im.onerror=function(){res(null)};im.src=r.result};r.onerror=function(){res(null)};r.readAsDataURL(file)})}
