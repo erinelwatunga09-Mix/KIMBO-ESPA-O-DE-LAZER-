@@ -64,6 +64,14 @@ nav a.cta[aria-current="page"]{background:var(--deep);color:#fff}
 .gate-card .btn{margin-top:.4rem;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.gate-card{transition:none}.gate-card:hover{transform:none}}
 
+/* Separadores (Serviços) */
+.tabs{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin:1.6rem auto 0}
+.tabs button{flex:1 1 auto;min-width:7.5rem;max-width:15rem;border:1px solid var(--line);background:#fff;color:var(--deep);border-radius:999px;padding:.8rem 1.3rem;font:inherit;font-weight:500;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tabs button:hover{border-color:var(--leaf)}
+@media (max-width:480px){.tabs{gap:.4rem;flex-wrap:nowrap}.tabs button{min-width:0;padding:.7rem .6rem;font-size:.9rem}}
+.tabs button[aria-selected="true"]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.tabs button:focus-visible{outline:2px solid var(--gold,#C9A24B);outline-offset:2px}
+
 /* Botões */
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.6rem;border-radius:999px;border:1.5px solid transparent;font:500 1rem var(--body);cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
 .btn:hover{transform:translateY(-2px)}
@@ -284,21 +292,6 @@ footer small{display:block;opacity:.75;margin-top:.3rem}
     </div>
   </section>
 
-  <section class="block wrap">
-    <div class="head">
-      <span class="eyebrow">Os nossos serviços</span>
-      <h2>O KIMBO ESPAÇO DE LAZER</h2>
-      <p class="lead">Mergulhe na piscina, brinde no bar. O KIMBO é um espaço para reunir família e amigos com conforto e cuidado.</p>
-    </div>
-    <div class="cards">
-      <article class="card"><div class="scene sc-pool"><img data-src-img="piscina-1" alt="Piscina com bar e zona de estar ao entardecer" loading="lazy"></div>
-        <div class="body"><h3>Piscina</h3><p>Águas limpas, sombra e espreguiçadeiras para um dia inteiro de descanso em família.</p><a class="btn btn-dark btn-sm" href="#servico-piscina">Ver serviço</a></div></article>
-      <article class="card"><div class="scene sc-bar"><img data-src-img="bar-2" alt="Cocktails coloridos com frutas e hortelã" style="object-position:50% 48%" loading="lazy"></div>
-        <div class="body"><h3>Bar</h3><p>Bebidas geladas, cocktails da casa e pratos servidos num ambiente descontraído.</p><a class="btn btn-dark btn-sm" href="#servico-bar">Ver serviço</a></div></article>
-      <article class="card"><div class="scene sc-hall"><img data-src-img="salao-1" alt="Salão de festas com lustres, mesas decoradas e flores" style="object-position:50% 35%" loading="lazy"></div>
-        <div class="body"><h3>Salão de festas</h3><p>Aniversários, casamentos e eventos especiais com espaço amplo e organização à medida.</p><a class="btn btn-dark btn-sm" href="#servico-salao">Ver serviço</a></div></article>
-    </div>
-  </section>
 
 
 </div>
@@ -307,9 +300,15 @@ footer small{display:block;opacity:.75;margin-top:.3rem}
 <div class="view" data-view="servicos" hidden>
   <div class="wrap" style="padding-top:3.5rem">
     <div class="head"><span class="eyebrow">Serviços</span><h1 style="font-size:clamp(2.4rem,6vw,4rem)">Tudo o que o KIMBO oferece</h1><p class="lead">Horários e preços abaixo são valores de exemplo, para substituir pelos reais.</p></div>
+    <div class="tabs" role="tablist" aria-label="Serviços do KIMBO">
+      <button type="button" role="tab" id="tab-piscina" data-tab="piscina" aria-selected="true">Piscina</button>
+      <button type="button" role="tab" id="tab-bar" data-tab="bar" aria-selected="false" tabindex="-1">Bar</button>
+      <button type="button" role="tab" id="tab-salao" data-tab="salao" aria-selected="false" tabindex="-1">Salão de festas</button>
+    </div>
+
   </div>
 
-  <div class="wrap svc" id="piscina">
+  <div class="wrap svc" id="piscina" data-panel="piscina">
     <div class="scene sc-pool"><img data-src-img="piscina-2" alt="Piscina com espreguiçadeiras e bar de palha" loading="lazy"></div>
     <div class="txt">
       <span class="eyebrow">Lazer</span><h2>Piscina</h2>
@@ -317,10 +316,11 @@ footer small{display:block;opacity:.75;margin-top:.3rem}
       <span class="hours">Horário (exemplo): terça a domingo, 09:00 – 19:00</span>
       <ul class="prices" data-group="piscina"></ul>
       <ul class="facts"><li>Crianças sempre acompanhadas por um adulto.</li><li>Duche obrigatório antes de entrar na água.</li><li>Não é permitido vidro na zona da piscina.</li></ul>
+        <a class="btn btn-dark btn-sm" href="#servico-piscina" style="width:fit-content">Ver página completa</a>
     </div>
   </div>
 
-  <div class="band"><div class="wrap svc" id="bar">
+  <div class="band" data-panel="bar"><div class="wrap svc" id="bar">
     <div class="scene sc-bar"><img data-src-img="bar-2" alt="Cocktails coloridos com frutas e hortelã" style="object-position:50% 45%" loading="lazy"></div>
     <div class="txt">
       <span class="eyebrow">Sabores</span><h2>Bar</h2>
@@ -328,10 +328,11 @@ footer small{display:block;opacity:.75;margin-top:.3rem}
       <span class="hours">Horário (exemplo): todos os dias, 11:00 – 00:00</span>
       <ul class="prices" data-group="bar"></ul>
       <ul class="facts"><li>Cerveja, vinho, refrigerantes, sumos naturais e cocktails.</li><li>Petiscos, grelhados e prato do dia.</li><li>Música ao vivo em datas especiais.</li></ul>
+        <a class="btn btn-dark btn-sm" href="#servico-bar" style="width:fit-content">Ver página completa</a>
     </div>
   </div></div>
 
-  <div class="wrap svc" id="salao">
+  <div class="wrap svc" id="salao" data-panel="salao">
     <div class="scene sc-hall"><img data-src-img="salao-2" alt="Mesa de casamento decorada no salão de festas" style="object-position:50% 55%" loading="lazy"></div>
     <div class="txt">
       <span class="eyebrow">Celebrações</span><h2>Salão de festas</h2>
@@ -339,6 +340,7 @@ footer small{display:block;opacity:.75;margin-top:.3rem}
       <span class="hours">Disponível sob reserva, com marcação antecipada</span>
       <ul class="prices" data-group="salao"></ul>
       <ul class="facts"><li>Aniversários, casamentos e festas privadas.</li><li>Mesas, cadeiras e som disponíveis (confirmar no pedido).</li><li>Possibilidade de usar a piscina e o bar no mesmo evento.</li></ul>
+        <a class="btn btn-dark btn-sm" href="#servico-salao" style="width:fit-content">Ver página completa</a>
     </div>
   </div>
 </div>
@@ -890,12 +892,9 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
   function F(g,id,l,sel,o){textFields.push({g:g,id:id,l:l,sel:sel,rich:o&&o.rich,long:o&&o.long})}
   F('Página inicial','h-h1','Título principal (use *palavra* para itálico dourado)','[data-view=inicio] .hero h1',{rich:1});
   F('Página inicial','h-sub','Frase abaixo do título','[data-view=inicio] .hero .sub',{long:1});
-  F('Página inicial','h-h2','Título da secção de serviços','[data-view=inicio] .head h2');
-  F('Página inicial','h-lead','Texto de apresentação','[data-view=inicio] .head .lead',{long:1});
   [['piscina','Piscina'],['bar','Bar'],['salao','Salão de festas']].forEach(function(s,i){
     var k=s[0],g=s[1],v='[data-view=servico-'+k+']',c='[data-view=inicio] .card:nth-child('+(i+1)+')',q='#'+k;
     F(g,k+'-n','Nome do serviço',[c+' h3',v+' .sv-hero h1',q+' h2','[data-view^=servico-] .sv-more a[href="#servico-'+k+'"]'].join(','));
-    F(g,k+'-c','Descrição curta (cartão da página inicial)',c+' .body p',{long:1});
     F(g,k+'-s','Frase de destaque (topo da página do serviço)',v+' .sv-hero .sub',{long:1});
     F(g,k+'-d1','Descrição completa, parágrafo 1',v+' .sv-body .txt p:nth-of-type(1)',{long:1});
     F(g,k+'-d2','Descrição completa, parágrafo 2',v+' .sv-body .txt p:nth-of-type(2)',{long:1});
@@ -970,8 +969,9 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
 
   /* Rotas */
   var views=['acesso','inicio','servico-piscina','servico-bar','servico-salao','servicos','galeria','contactos','entrar','admin'];
+  var firstLoad=true;
   function route(){
-    var h=location.hash.slice(1);if(!h)h=passwordRecoveryMode?'admin':'acesso';if(views.indexOf(h)<0)h='inicio';document.body.classList.toggle('on-gate',h==='acesso');
+    var h=location.hash.slice(1);if(!h)h=passwordRecoveryMode?'admin':'acesso';if(firstLoad){firstLoad=false;if(!(passwordRecoveryMode||/type=recovery/.test(location.hash))){h='acesso';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}if(views.indexOf(h)<0)h='inicio';document.body.classList.toggle('on-gate',h==='acesso');
     $$('.view').forEach(function(v){v.hidden=v.dataset.view!==h});
     $$('[data-nav]').forEach(function(a){if(a.dataset.nav===(h.indexOf('servico-')===0?'servicos':h))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     if(h==='admin'){
@@ -999,6 +999,8 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
   if(passwordRecoveryMode)showPasswordRecovery(true);
   function floaty(el){if(!el||el.querySelector('.l'))return;var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n=[],t;while(t=tw.nextNode())n.push(t);n.forEach(function(t){var f=document.createDocumentFragment();t.nodeValue.split(/(\s+)/).forEach(function(x){if(!x)return;if(/^\s+$/.test(x)){f.appendChild(document.createTextNode(x));return}var w=document.createElement('span');w.className='w';x.split('').forEach(function(c){var s=document.createElement('span');s.className='l';s.textContent=c;w.appendChild(s)});f.appendChild(w)});t.parentNode.replaceChild(f,t)})}
   function floatAll(){$$('[data-view=inicio] .hero h1,[data-view=inicio] .hero .sub,[data-view=inicio] .head .eyebrow,[data-view=inicio] .head h2,[data-view=inicio] .head .lead,[data-view=inicio] .card h3,[data-view=inicio] .card .body p').forEach(floaty)}
+  function svcTab(k){['piscina','bar','salao'].forEach(function(s){var pn=$('[data-panel="'+s+'"]'),t=$('#tab-'+s);if(pn)pn.hidden=s!==k;if(t){t.setAttribute('aria-selected',s===k?'true':'false');t.tabIndex=s===k?0:-1}})}
+  (function(){var ks=['piscina','bar','salao'];$$('.tabs [data-tab]').forEach(function(b){b.addEventListener('click',function(){svcTab(b.dataset.tab)});b.addEventListener('keydown',function(e){var i=ks.indexOf(b.dataset.tab),n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:-1;if(n<0||n>2)return;e.preventDefault();svcTab(ks[n]);$('#tab-'+ks[n]).focus()})});svcTab('piscina')})();
   initTexts();floatAll();renderSvp();renderPrices();renderContacts();route();
 })();
 </script>
