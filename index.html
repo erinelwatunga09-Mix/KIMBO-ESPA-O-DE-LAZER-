@@ -47,6 +47,23 @@ nav a.cta[aria-current="page"]{background:var(--deep);color:#fff}
 .l:hover{transform:translateY(-.22em)}
 @media (prefers-reduced-motion:reduce){.l:hover{transform:none}}
 
+/* Página de entrada: escolher Cliente ou Administrador */
+.on-gate .top,.on-gate footer{display:none}
+.gate{position:relative;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:calc(2rem + env(safe-area-inset-top,0px)) 1rem calc(2rem + env(safe-area-inset-bottom,0px));isolation:isolate;overflow:hidden;color:#fff;text-align:center}
+.gate>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.gate::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,53,40,.55),rgba(7,53,40,.9))}
+.gate-in{width:100%;max-width:860px}
+.gate h1{color:#fff;margin:.3rem 0 .6rem}
+.gate .sub{color:rgba(255,255,255,.88);margin:0 auto;max-width:46ch}
+.gate-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;margin-top:2rem}
+.gate-card{background:#fff;color:var(--deep);border-radius:22px;padding:1.8rem 1.4rem;text-decoration:none;display:grid;gap:.7rem;justify-items:center;box-shadow:0 30px 60px -30px rgba(0,0,0,.55);transition:transform .25s ease}
+.gate-card:hover,.gate-card:focus-visible{transform:translateY(-5px)}
+.gate-card svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gate-card h2{margin:0}
+.gate-card p{margin:0;opacity:.8;font-size:.95rem}
+.gate-card .btn{margin-top:.4rem;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.gate-card{transition:none}.gate-card:hover{transform:none}}
+
 /* Botões */
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.6rem;border-radius:999px;border:1.5px solid transparent;font:500 1rem var(--body);cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
 .btn:hover{transform:translateY(-2px)}
@@ -433,6 +450,32 @@ footer small{display:block;opacity:.75;margin-top:.3rem}
   </div>
 </div>
 
+<!-- ACESSO (página de entrada) -->
+<div class="view" data-view="acesso" hidden>
+  <section class="gate">
+    <img data-src-img="piscina-2" alt="Piscina do KIMBO com bar de palha e espreguiçadeiras" fetchpriority="high">
+    <div class="gate-in">
+      <span class="pin"><svg width="14" height="14"><use href="#pin"/></svg> Bié, Angola</span>
+      <h1>KIMBO – Espaço de Lazer</h1>
+      <p class="sub">Escolha como quer entrar.</p>
+      <div class="gate-cards">
+        <a class="gate-card" href="#entrar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+          <h2>Cliente</h2>
+          <p>Veja os serviços, preços, fotografias e contactos do KIMBO.</p>
+          <span class="btn btn-gold">Entrar como cliente</span>
+        </a>
+        <a class="gate-card" href="#admin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          <h2>Administrador</h2>
+          <p>Área reservada ao proprietário. Requer e-mail e palavra-passe.</p>
+          <span class="btn btn-dark">Entrar como administrador</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
 <!-- ENTRAR -->
 <div class="view" data-view="entrar" hidden>
   <div class="wrap enter">
@@ -446,12 +489,14 @@ footer small{display:block;opacity:.75;margin-top:.3rem}
           <div class="msg err" id="enter-err" hidden>Escreva o seu nome para continuar.</div>
           <button class="btn btn-gold" type="submit" style="justify-content:center">Entrar</button>
         </form>
+        <p style="margin-top:1rem"><a class="btn btn-line btn-sm" href="#acesso">← Escolher outro acesso</a></p>
       </div>
       <div class="welcome" id="enter-ok" hidden>
         <span class="eyebrow">Bem-vindo</span>
         <h2>Olá, <span id="who"></span>!</h2>
         <p class="lead">Estamos felizes por o receber no KIMBO. Veja o que preparámos para si.</p>
-        <a class="btn btn-gold" href="#servicos">Ver os serviços</a>
+        <a class="btn btn-gold" href="#inicio">Ir para a página inicial</a>
+        <a class="btn btn-line btn-sm" href="#servicos">Ver os serviços</a>
         <button class="btn btn-line btn-sm" id="not-me" type="button">Entrar com outro nome</button>
       </div>
     </div>
@@ -463,6 +508,7 @@ footer small{display:block;opacity:.75;margin-top:.3rem}
   <div class="admin"><div class="wrap">
     <div id="adm-gate" class="enter" style="min-height:50vh">
       <div class="panel">
+        <p style="margin:0 0 1rem"><a class="btn btn-line btn-sm" href="#acesso">← Escolher outro acesso</a></p>
         <span class="eyebrow">Área administrativa</span>
         <h2>Painel KIMBO</h2>
         <p class="lead" style="margin:0 auto">Acesso reservado à gestão. Entre com o e-mail e a palavra-passe do administrador.</p>
@@ -797,7 +843,7 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
     $('#adm-logout').addEventListener('click',async function(){
       if(supabaseClient)await supabaseClient.auth.signOut();
       adminOpen=false;adminReady=false;adminUser=null;renderAdmin();
-      location.hash='inicio';
+      location.hash='acesso';
       toast('Sessão administrativa terminada.');
     });
 
@@ -912,7 +958,7 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
   async function recordVisit(){
     if(!supabaseClient)return;
     try{
-      var path=location.hash||'#inicio';
+      var path=location.hash||'#acesso';
       var key='kimbo.visit.'+path;
       if(sessionStorage.getItem(key))return;
       var r=await supabaseClient.from('visitors').insert({page_path:path});
@@ -923,9 +969,9 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
   }
 
   /* Rotas */
-  var views=['inicio','servico-piscina','servico-bar','servico-salao','servicos','galeria','contactos','entrar','admin'];
+  var views=['acesso','inicio','servico-piscina','servico-bar','servico-salao','servicos','galeria','contactos','entrar','admin'];
   function route(){
-    var h=location.hash.slice(1);if(views.indexOf(h)<0)h='inicio';
+    var h=location.hash.slice(1);if(!h)h=passwordRecoveryMode?'admin':'acesso';if(views.indexOf(h)<0)h='inicio';document.body.classList.toggle('on-gate',h==='acesso');
     $$('.view').forEach(function(v){v.hidden=v.dataset.view!==h});
     $$('[data-nav]').forEach(function(a){if(a.dataset.nav===(h.indexOf('servico-')===0?'servicos':h))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     if(h==='admin'){
