@@ -41,6 +41,29 @@ nav a[aria-current="page"]{background:var(--deep);color:#fff}
 nav a.cta{background:var(--gold);color:var(--deep);font-weight:500}
 nav a.cta[aria-current="page"]{background:var(--deep);color:#fff}
 
+/* Letras que flutuam ao passar o cursor (página inicial) */
+.w{display:inline-block;white-space:nowrap}
+.l{display:inline-block;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.l:hover{transform:translateY(-.22em)}
+@media (prefers-reduced-motion:reduce){.l:hover{transform:none}}
+
+/* Página de entrada: escolher Cliente ou Administrador */
+.on-gate .top,.on-gate footer{display:none}
+.gate{position:relative;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:calc(2rem + env(safe-area-inset-top,0px)) 1rem calc(2rem + env(safe-area-inset-bottom,0px));isolation:isolate;overflow:hidden;color:#fff;text-align:center}
+.gate>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.gate::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,53,40,.55),rgba(7,53,40,.9))}
+.gate-in{width:100%;max-width:860px}
+.gate h1{color:#fff;margin:.3rem 0 .6rem}
+.gate .sub{color:rgba(255,255,255,.88);margin:0 auto;max-width:46ch}
+.gate-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;margin-top:2rem}
+.gate-card{background:#fff;color:var(--deep);border-radius:22px;padding:1.8rem 1.4rem;text-decoration:none;display:grid;gap:.7rem;justify-items:center;box-shadow:0 30px 60px -30px rgba(0,0,0,.55);transition:transform .25s ease}
+.gate-card:hover,.gate-card:focus-visible{transform:translateY(-5px)}
+.gate-card svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gate-card h2{margin:0}
+.gate-card p{margin:0;opacity:.8;font-size:.95rem}
+.gate-card .btn{margin-top:.4rem;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.gate-card{transition:none}.gate-card:hover{transform:none}}
+
 /* Botões */
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.6rem;border-radius:999px;border:1.5px solid transparent;font:500 1rem var(--body);cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
 .btn:hover{transform:translateY(-2px)}
@@ -258,9 +281,6 @@ footer small{display:block;opacity:.75;margin-top:.3rem}
       <span class="pin rise"><svg width="14" height="14"><use href="#pin"/></svg> Bié, Angola</span>
       <h1 class="rise d1">KIMBO – Onde os melhores <em>momentos</em> acontecem</h1>
       <p class="sub rise d2">Lazer, diversão e celebrações num único lugar</p>
-      <div class="actions rise d3">
-        <a class="btn btn-gold" href="#servicos">Conheça os nossos serviços</a>
-      </div>
     </div>
   </section>
 
@@ -430,6 +450,32 @@ footer small{display:block;opacity:.75;margin-top:.3rem}
   </div>
 </div>
 
+<!-- ACESSO (página de entrada) -->
+<div class="view" data-view="acesso" hidden>
+  <section class="gate">
+    <img data-src-img="piscina-2" alt="Piscina do KIMBO com bar de palha e espreguiçadeiras" fetchpriority="high">
+    <div class="gate-in">
+      <span class="pin"><svg width="14" height="14"><use href="#pin"/></svg> Bié, Angola</span>
+      <h1>KIMBO – Espaço de Lazer</h1>
+      <p class="sub">Escolha como quer entrar.</p>
+      <div class="gate-cards">
+        <a class="gate-card" href="#entrar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+          <h2>Cliente</h2>
+          <p>Veja os serviços, preços, fotografias e contactos do KIMBO.</p>
+          <span class="btn btn-gold">Entrar como cliente</span>
+        </a>
+        <a class="gate-card" href="#admin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          <h2>Administrador</h2>
+          <p>Área reservada ao proprietário. Requer e-mail e palavra-passe.</p>
+          <span class="btn btn-dark">Entrar como administrador</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
 <!-- ENTRAR -->
 <div class="view" data-view="entrar" hidden>
   <div class="wrap enter">
@@ -443,12 +489,14 @@ footer small{display:block;opacity:.75;margin-top:.3rem}
           <div class="msg err" id="enter-err" hidden>Escreva o seu nome para continuar.</div>
           <button class="btn btn-gold" type="submit" style="justify-content:center">Entrar</button>
         </form>
+        <p style="margin-top:1rem"><a class="btn btn-line btn-sm" href="#acesso">← Escolher outro acesso</a></p>
       </div>
       <div class="welcome" id="enter-ok" hidden>
         <span class="eyebrow">Bem-vindo</span>
         <h2>Olá, <span id="who"></span>!</h2>
         <p class="lead">Estamos felizes por o receber no KIMBO. Veja o que preparámos para si.</p>
-        <a class="btn btn-gold" href="#servicos">Ver os serviços</a>
+        <a class="btn btn-gold" href="#inicio">Ir para a página inicial</a>
+        <a class="btn btn-line btn-sm" href="#servicos">Ver os serviços</a>
         <button class="btn btn-line btn-sm" id="not-me" type="button">Entrar com outro nome</button>
       </div>
     </div>
@@ -460,6 +508,7 @@ footer small{display:block;opacity:.75;margin-top:.3rem}
   <div class="admin"><div class="wrap">
     <div id="adm-gate" class="enter" style="min-height:50vh">
       <div class="panel">
+        <p style="margin:0 0 1rem"><a class="btn btn-line btn-sm" href="#acesso">← Escolher outro acesso</a></p>
         <span class="eyebrow">Área administrativa</span>
         <h2>Painel KIMBO</h2>
         <p class="lead" style="margin:0 auto">Acesso reservado à gestão. Entre com o e-mail e a palavra-passe do administrador.</p>
@@ -559,7 +608,7 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
   function toTile(e){return {c:'sc-deck',t:e.t,img:e.src}}
   function galleryHTML(list){return list.map(function(t){return '<figure class="scene '+t.c+(t.w?' wide':'')+'" style="margin:0'+(t.bg?';background:'+t.bg:'')+'">'+art(t)+'<span class="tag">'+esc(t.t)+'</span></figure>'}).join('')}
   function renderGallery(){$('#gal-full').innerHTML=galleryHTML(tiles.concat(extras.map(toTile)))}
-  function saveExtras(list){extras=list;mem.extras=list;try{localStorage.setItem('kimbo.extras',JSON.stringify(list))}catch(e){}persistSiteContent();return true}
+  function saveExtras(list){extras=list;mem.extras=list;try{localStorage.setItem('kimbo.extras',JSON.stringify(list));return true}catch(e){return false}}
   function shrink(file,mx,q){return new Promise(function(res){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,(mx||1200)/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);try{res(c.toDataURL('image/jpeg',q||0.8))}catch(e){res(null)}};im.onerror=function(){res(null)};im.src=r.result};r.onerror=function(){res(null)};r.readAsDataURL(file)})}
   renderGallery();
 
@@ -667,7 +716,6 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
     adminReady=true;
     adminOpen=true;
     renderAdmin();
-    if(needsCloudMigration)persistSiteContent();
     return true;
   }
 
@@ -790,12 +838,12 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
     h+='<div class="panel"><h3>Informações do website</h3><form class="edit" id="f-info"><label for="i-tel">Telefone<input id="i-tel" value="'+esc(info.tel)+'" placeholder="+244 ..."></label><label for="i-wa">WhatsApp<input id="i-wa" value="'+esc(info.wa)+'" placeholder="+244 ..."></label><label for="i-ig">Instagram<input id="i-ig" value="'+esc(info.ig)+'" placeholder="@kimbo"></label><label for="i-fb">Facebook<input id="i-fb" value="'+esc(info.fb)+'" placeholder="facebook.com/kimbo"></label><button class="btn btn-dark" type="submit" style="justify-content:center">Guardar informações</button></form></div></div>';
     h+=textPanel();
     h+=svcPhotoPanel();
-    h+='<div class="panel" style="margin-bottom:1.2rem"><h3>Gestão de fotografias</h3><form class="edit" id="f-photo" style="margin-bottom:1.4rem"><label for="ph-file" style="grid-template-columns:1fr">Escolher fotografias<input id="ph-file" type="file" accept="image/*" multiple></label><label for="ph-cap" style="grid-template-columns:1fr">Legenda (opcional)<input id="ph-cap" placeholder="Ex.: Festa de aniversário"></label><div class="msg err" id="ph-msg" hidden></div><button class="btn btn-dark" type="submit" style="justify-content:center">Adicionar à galeria</button></form>'+(extras.length?'<h3 style="font-size:1.2rem">Fotografias adicionadas ('+extras.length+')</h3><div class="photos">'+extras.map(function(e){return '<figure><div class="scene sc-deck"><img src="'+e.src+'" alt="'+attr(e.t)+'"></div><small>'+esc(e.t)+'</small><div class="b"><button class="btn btn-line btn-sm" data-rmx="'+e.id+'" type="button">Remover</button><label class="btn btn-line btn-sm" style="cursor:pointer">Trocar<input type="file" accept="image/*" hidden data-swapx="'+e.id+'"></label></div></figure>'}).join('')+'</div>':'<p class="empty">Ainda não adicionou fotografias. As que escolher aparecem na galeria do site.</p>')+'<h3 style="font-size:1.2rem;margin-top:1.4rem">Fotografias do site (Trocar muda a imagem em todo o site)</h3><div class="photos">'+tiles.map(function(t){return '<figure><div class="scene '+t.c+'">'+art(t)+'</div><small>'+esc(t.t)+'</small><div class="b"><label class="btn btn-line btn-sm" style="cursor:pointer">Trocar<input type="file" accept="image/*" hidden data-swap="'+t.k+'"></label>'+(imgs[t.k]?'<button class="btn btn-line btn-sm" data-rst="'+t.k+'" type="button">Repor</button>':'')+'</div></figure>'}).join('')+'</div><p class="empty" style="margin-top:.8rem">As alterações são guardadas no Supabase e ficam disponíveis em todos os dispositivos.</p></div>';
+    h+='<div class="panel" style="margin-bottom:1.2rem"><h3>Gestão de fotografias</h3><form class="edit" id="f-photo" style="margin-bottom:1.4rem"><label for="ph-file" style="grid-template-columns:1fr">Escolher fotografias<input id="ph-file" type="file" accept="image/*" multiple></label><label for="ph-cap" style="grid-template-columns:1fr">Legenda (opcional)<input id="ph-cap" placeholder="Ex.: Festa de aniversário"></label><div class="msg err" id="ph-msg" hidden></div><button class="btn btn-dark" type="submit" style="justify-content:center">Adicionar à galeria</button></form>'+(extras.length?'<h3 style="font-size:1.2rem">Fotografias adicionadas ('+extras.length+')</h3><div class="photos">'+extras.map(function(e){return '<figure><div class="scene sc-deck"><img src="'+e.src+'" alt="'+attr(e.t)+'"></div><small>'+esc(e.t)+'</small><div class="b"><button class="btn btn-line btn-sm" data-rmx="'+e.id+'" type="button">Remover</button><label class="btn btn-line btn-sm" style="cursor:pointer">Trocar<input type="file" accept="image/*" hidden data-swapx="'+e.id+'"></label></div></figure>'}).join('')+'</div>':'<p class="empty">Ainda não adicionou fotografias. As que escolher aparecem na galeria do site.</p>')+'<h3 style="font-size:1.2rem;margin-top:1.4rem">Fotografias do site (Trocar muda a imagem em todo o site)</h3><div class="photos">'+tiles.map(function(t){return '<figure><div class="scene '+t.c+'">'+art(t)+'</div><small>'+esc(t.t)+'</small><div class="b"><label class="btn btn-line btn-sm" style="cursor:pointer">Trocar<input type="file" accept="image/*" hidden data-swap="'+t.k+'"></label>'+(imgs[t.k]?'<button class="btn btn-line btn-sm" data-rst="'+t.k+'" type="button">Repor</button>':'')+'</div></figure>'}).join('')+'</div><p class="empty" style="margin-top:.8rem">Pré-visualização: as fotografias adicionadas ficam guardadas só neste navegador. Para partilhar entre dispositivos é preciso um servidor (Supabase Storage).</p></div>';
     var app=$('#adm-app');app.innerHTML=h;
     $('#adm-logout').addEventListener('click',async function(){
       if(supabaseClient)await supabaseClient.auth.signOut();
       adminOpen=false;adminReady=false;adminUser=null;renderAdmin();
-      location.hash='inicio';
+      location.hash='acesso';
       toast('Sessão administrativa terminada.');
     });
 
@@ -821,21 +869,21 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
       Promise.all(files.map(shrink)).then(function(list){
         var added=list.filter(Boolean).map(function(src,i){return {id:Date.now()+'-'+i,src:src,t:cap||'Fotografia do KIMBO'}});
         if(!added.length){toast('Não foi possível ler as fotografias. Use ficheiros JPG ou PNG.');return}
-        saveExtras(added.concat(extras));renderGallery();renderAdmin();
-        toast(added.length+' fotografia(s) adicionada(s). A sincronizar com os outros dispositivos...');
+        var ok=saveExtras(added.concat(extras));renderGallery();renderAdmin();
+        toast(ok?added.length+' fotografia(s) adicionada(s) à galeria.':'Adicionada, mas o navegador está cheio e não vai guardar ao fechar.');
       });
     });
-    $('#f-prices').addEventListener('submit',async function(e){e.preventDefault();prices.forEach(function(p,i){var v=parseInt($('#pr'+i).value,10);if(!isNaN(v)&&v>=0)p.p=v});store.set('prices',prices);renderPrices();var ok=await persistSiteContent();toast(ok?'Preços guardados e sincronizados.':'Preços guardados neste navegador; não foi possível sincronizar.');});
-    $('#f-info').addEventListener('submit',async function(e){e.preventDefault();info={tel:$('#i-tel').value.trim(),wa:$('#i-wa').value.trim(),ig:$('#i-ig').value.trim(),fb:$('#i-fb').value.trim()};store.set('info',info);renderContacts();var ok=await persistSiteContent();toast(ok?'Informações guardadas e sincronizadas.':'Informações guardadas neste navegador; não foi possível sincronizar.');});
+    $('#f-prices').addEventListener('submit',function(e){e.preventDefault();prices.forEach(function(p,i){var v=parseInt($('#pr'+i).value,10);if(!isNaN(v)&&v>=0)p.p=v});store.set('prices',prices);renderPrices();toast('Preços atualizados no site.')});
+    $('#f-info').addEventListener('submit',function(e){e.preventDefault();info={tel:$('#i-tel').value.trim(),wa:$('#i-wa').value.trim(),ig:$('#i-ig').value.trim(),fb:$('#i-fb').value.trim()};store.set('info',info);renderContacts();toast('Informações atualizadas no site.')});
   }
 
   /* Edição: fotografias e textos */
   var imgs=store.get('imgs',{});
-  function saveImgs(){try{localStorage.setItem('kimbo.imgs',JSON.stringify(imgs))}catch(e){}persistSiteContent();return true}
+  function saveImgs(){try{localStorage.setItem('kimbo.imgs',JSON.stringify(imgs));return true}catch(e){return false}}
   function refreshImgs(){$$('img[data-src-img]').forEach(function(i){i.src=IMG[i.getAttribute('data-src-img')]});tiles.forEach(function(t){if(t.k)t.img=IMG[t.k]});renderGallery()}
-  function swapSite(k,file){shrink(file).then(async function(src){if(!src){toast('Não foi possível ler a fotografia. Use JPG ou PNG.');return}IMG[k]=src;imgs[k]=src;mem.imgs=imgs;saveImgs();refreshImgs();renderAdmin();var ok=await persistSiteContent();toast(ok?'Fotografia trocada e sincronizada em todos os dispositivos.':'Fotografia alterada neste navegador, mas a sincronização falhou.')})}
-  function resetSite(k){IMG[k]=ORIG[k];delete imgs[k];mem.imgs=imgs;saveImgs();refreshImgs();renderAdmin();persistSiteContent().then(function(ok){toast(ok?'Fotografia original reposta e sincronizada.':'Fotografia reposta apenas neste navegador; sincronização falhou.')})}
-  function swapExtra(id,file){shrink(file).then(async function(src){if(!src){toast('Não foi possível ler a fotografia.');return}saveExtras(extras.map(function(x){return x.id===id?{id:x.id,src:src,t:x.t}:x}));renderGallery();renderAdmin();var ok=await persistSiteContent();toast(ok?'Fotografia trocada e sincronizada.':'Fotografia trocada apenas neste navegador; sincronização falhou.')})}
+  function swapSite(k,file){shrink(file).then(function(src){if(!src){toast('Não foi possível ler a fotografia. Use JPG ou PNG.');return}IMG[k]=src;imgs[k]=src;mem.imgs=imgs;var ok=saveImgs();refreshImgs();renderAdmin();toast(ok?'Fotografia trocada em todo o site.':'Trocada, mas o navegador está cheio e não vai guardar ao fechar.')})}
+  function resetSite(k){IMG[k]=ORIG[k];delete imgs[k];mem.imgs=imgs;saveImgs();refreshImgs();renderAdmin();toast('Fotografia original reposta.')}
+  function swapExtra(id,file){shrink(file).then(function(src){if(!src){toast('Não foi possível ler a fotografia.');return}saveExtras(extras.map(function(x){return x.id===id?{id:x.id,src:src,t:x.t}:x}));renderGallery();renderAdmin();toast('Fotografia trocada.')})}
 
   var texts=store.get('texts',{});
   var textFields=[];
@@ -859,8 +907,8 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
   F('Outras páginas','gal-note','Nota da página Galeria','[data-view=galeria] .note',{long:1});
   F('Outras páginas','foot','Texto do rodapé','footer small');
   function richHTML(v){return esc(v).replace(/\*(.+?)\*/g,'<em>$1</em>')}
-  function setText(f,v){$$(f.sel).forEach(function(el){if(f.rich)el.innerHTML=richHTML(v);else el.textContent=v})}
-  function initTexts(){textFields.forEach(function(f){var e=$(f.sel);if(typeof f.def==='undefined')f.def=!e?'':f.rich?e.innerHTML.replace(/<em>(.*?)<\/em>/g,'*$1*'):e.textContent.trim();setText(f,texts[f.id]||f.def)})}
+  function setText(f,v){$$(f.sel).forEach(function(el){if(f.rich)el.innerHTML=richHTML(v);else el.textContent=v;if(el.closest('[data-view=inicio]'))floaty(el)})}
+  function initTexts(){textFields.forEach(function(f){var e=$(f.sel);f.def=!e?'':f.rich?e.innerHTML.replace(/<em>(.*?)<\/em>/g,'*$1*'):e.textContent.trim();if(texts[f.id])setText(f,texts[f.id])})}
   function textPanel(){
     var groups=[],map={};textFields.forEach(function(f){if(!map[f.g]){map[f.g]=[];groups.push(f.g)}map[f.g].push(f)});
     return '<div class="panel" style="margin-bottom:1.2rem"><h3>Gestão de textos</h3><p class="empty" style="margin-bottom:1rem">Abra uma secção, altere o que quiser e clique em "Guardar textos".</p><form class="edit" id="f-texts">'+groups.map(function(g){return '<details style="border:1px solid var(--line);border-radius:12px;padding:.6rem 1rem;background:var(--paper)"><summary style="cursor:pointer;font-weight:500;color:var(--deep)">'+esc(g)+'</summary><div class="edit" style="margin-top:.8rem">'+map[g].map(function(f){var v=texts[f.id]?texts[f.id]:f.def;return '<label for="tx-'+f.id+'" style="grid-template-columns:1fr">'+esc(f.l)+(f.long?'<textarea id="tx-'+f.id+'" rows="3">'+esc(v)+'</textarea>':'<input id="tx-'+f.id+'" value="'+attr(v)+'">')+'</label>'}).join('')+'</div></details>'}).join('')+'<div style="display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn btn-dark" type="submit">Guardar textos</button><button class="btn btn-line" type="button" id="t-reset">Repor textos originais</button></div></form></div>';
@@ -869,19 +917,19 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
     $$('[data-swap]',app).forEach(function(i){i.addEventListener('change',function(){if(i.files[0])swapSite(i.getAttribute('data-swap'),i.files[0])})});
     $$('[data-swapx]',app).forEach(function(i){i.addEventListener('change',function(){if(i.files[0])swapExtra(i.getAttribute('data-swapx'),i.files[0])})});
     $$('[data-rst]',app).forEach(function(b){b.addEventListener('click',function(){resetSite(b.getAttribute('data-rst'))})});
-    $('#f-texts').addEventListener('submit',async function(e){e.preventDefault();var n={};textFields.forEach(function(f){var v=$('#tx-'+f.id).value.trim();if(v&&v!==f.def)n[f.id]=v;setText(f,v||f.def)});texts=n;store.set('texts',texts);var ok=await persistSiteContent();toast(ok?'Textos guardados e sincronizados.':'Textos guardados neste navegador; não foi possível sincronizar.');});
-    $('#t-reset').addEventListener('click',async function(){texts={};store.set('texts',texts);textFields.forEach(function(f){setText(f,f.def)});renderAdmin();var ok=await persistSiteContent();toast(ok?'Textos originais repostos e sincronizados.':'Textos repostos apenas neste navegador; sincronização falhou.');});
+    $('#f-texts').addEventListener('submit',function(e){e.preventDefault();var n={};textFields.forEach(function(f){var v=$('#tx-'+f.id).value.trim();if(v&&v!==f.def)n[f.id]=v;setText(f,v||f.def)});texts=n;store.set('texts',texts);toast('Textos atualizados no site.')});
+    $('#t-reset').addEventListener('click',function(){texts={};store.set('texts',texts);textFields.forEach(function(f){setText(f,f.def)});renderAdmin();toast('Textos originais repostos.')});
   }
 
   /* Fotografias dos serviços (várias por serviço) */
   var svp=store.get('svp',{});
   var svNames={piscina:'Piscina',bar:'Bar',salao:'Salão de festas'};
   Object.keys(svNames).forEach(function(k){if(!svp[k])svp[k]=[]});
-  function saveSvp(){mem.svp=svp;try{localStorage.setItem('kimbo.svp',JSON.stringify(svp))}catch(e){}persistSiteContent();return true}
+  function saveSvp(){mem.svp=svp;try{localStorage.setItem('kimbo.svp',JSON.stringify(svp));return true}catch(e){return false}}
   function renderSvp(){Object.keys(svNames).forEach(function(k){var g=$('[data-view=servico-'+k+'] .gallery');if(!g)return;$$('.xtra',g).forEach(function(n){n.remove()});g.insertAdjacentHTML('beforeend',svp[k].map(function(x){return '<figure class="scene sc-deck xtra" style="margin:0"><img src="'+x.src+'" alt="'+attr(x.t)+'" loading="lazy"><span class="tag">'+esc(x.t)+'</span></figure>'}).join(''))})}
   function svcPhotoPanel(){
     return '<div class="panel" style="margin-bottom:1.2rem"><h3>Fotografias dos serviços</h3><p class="empty" style="margin-bottom:1rem">Adicione várias fotografias de cada serviço de uma só vez. Elas aparecem na página própria do serviço, junto às que já existem.</p>'+Object.keys(svNames).map(function(k){var n=svNames[k],l=svp[k];
-      return '<div style="margin-bottom:1.6rem"><h3 style="font-size:1.2rem">'+n+' ('+l.length+' adicionadas)</h3><form class="edit f-svp" data-k="'+k+'" style="margin-bottom:1rem"><label style="grid-template-columns:1fr">Escolher fotografias (pode escolher várias)<input type="file" accept="image/*" multiple data-svpf></label><label style="grid-template-columns:1fr">Legenda (opcional)<input data-svpc placeholder="Ex.: '+n+' ao fim de tarde"></label><div class="msg err" hidden></div><button class="btn btn-dark" type="submit" style="justify-content:center">Adicionar à página: '+n+'</button></form>'+(l.length?'<div class="photos">'+l.map(function(x){return '<figure><div class="scene sc-deck"><img src="'+x.src+'" alt="'+attr(x.t)+'"></div><small>'+esc(x.t)+'</small><div class="b"><button class="btn btn-line btn-sm" data-svrm="'+x.id+'" data-k="'+k+'" type="button">Remover</button><label class="btn btn-line btn-sm" style="cursor:pointer">Trocar<input type="file" accept="image/*" hidden data-svsw="'+x.id+'" data-k="'+k+'"></label></div></figure>'}).join('')+'</div>':'')+'</div>'}).join('')+'<p class="empty">As fotografias são guardadas no Supabase e ficam disponíveis em todos os dispositivos.</p></div>';
+      return '<div style="margin-bottom:1.6rem"><h3 style="font-size:1.2rem">'+n+' ('+l.length+' adicionadas)</h3><form class="edit f-svp" data-k="'+k+'" style="margin-bottom:1rem"><label style="grid-template-columns:1fr">Escolher fotografias (pode escolher várias)<input type="file" accept="image/*" multiple data-svpf></label><label style="grid-template-columns:1fr">Legenda (opcional)<input data-svpc placeholder="Ex.: '+n+' ao fim de tarde"></label><div class="msg err" hidden></div><button class="btn btn-dark" type="submit" style="justify-content:center">Adicionar à página: '+n+'</button></form>'+(l.length?'<div class="photos">'+l.map(function(x){return '<figure><div class="scene sc-deck"><img src="'+x.src+'" alt="'+attr(x.t)+'"></div><small>'+esc(x.t)+'</small><div class="b"><button class="btn btn-line btn-sm" data-svrm="'+x.id+'" data-k="'+k+'" type="button">Remover</button><label class="btn btn-line btn-sm" style="cursor:pointer">Trocar<input type="file" accept="image/*" hidden data-svsw="'+x.id+'" data-k="'+k+'"></label></div></figure>'}).join('')+'</div>':'')+'</div>'}).join('')+'<p class="empty">Pré-visualização: as fotografias ficam guardadas só neste navegador, que tem espaço limitado. Para muitas fotografias e para todos os visitantes as verem, é preciso um servidor.</p></div>';
   }
   function bindSvp(app){
     $$('.f-svp',app).forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
@@ -892,84 +940,12 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
         var add=list.filter(Boolean).map(function(src,i){return {id:Date.now()+'-'+i,src:src,t:cap||svNames[k]+' KIMBO'}});
         if(!add.length){toast('Não foi possível ler as fotografias. Use JPG ou PNG.');return}
         svp[k]=svp[k].concat(add);var ok=saveSvp();renderSvp();renderAdmin();
-        toast(add.length+' fotografia(s) adicionada(s) à página '+svNames[k]+'. A sincronizar...');
+        toast(ok?add.length+' fotografia(s) adicionada(s) à página: '+svNames[k]+'.':'Adicionada, mas o navegador está cheio e não vai guardar ao fechar.');
       });
     })});
     $$('[data-svrm]',app).forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-k'),id=b.getAttribute('data-svrm');svp[k]=svp[k].filter(function(x){return x.id!==id});saveSvp();renderSvp();renderAdmin();toast('Fotografia removida.')})});
     $$('[data-svsw]',app).forEach(function(i){i.addEventListener('change',function(){if(!i.files[0])return;var k=i.getAttribute('data-k'),id=i.getAttribute('data-svsw');shrink(i.files[0],1000,0.75).then(function(src){if(!src){toast('Não foi possível ler a fotografia.');return}svp[k]=svp[k].map(function(x){return x.id===id?{id:x.id,src:src,t:x.t}:x});saveSvp();renderSvp();renderAdmin();toast('Fotografia trocada.')})})});
   }
-  /* Sincronização global de conteúdo com Supabase */
-  var needsCloudMigration=false;
-  var cloudChannel=null;
-  var cloudSaveQueue=Promise.resolve();
-
-  function currentSiteContent(){
-    return {prices:prices,info:info,texts:texts,extras:extras,imgs:imgs,svp:svp};
-  }
-  async function uploadDataImages(value,path){
-    if(typeof value==='string' && value.indexOf('data:image/')===0){
-      var blob=await fetch(value).then(function(r){return r.blob()});
-      var name='site/'+path+'-'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.jpg';
-      var up=await supabaseClient.storage.from('site-photos').upload(name,blob,{contentType:'image/jpeg',upsert:false});
-      if(up.error)throw up.error;
-      return supabaseClient.storage.from('site-photos').getPublicUrl(name).data.publicUrl;
-    }
-    if(Array.isArray(value)){
-      var arr=[];for(var i=0;i<value.length;i++)arr.push(await uploadDataImages(value[i],path+'-'+i));return arr;
-    }
-    if(value && typeof value==='object'){
-      var out={};for(var k in value)out[k]=await uploadDataImages(value[k],path+'-'+k);return out;
-    }
-    return value;
-  }
-  function applyCloudContent(c){
-    if(!c||typeof c!=='object')return;
-    if(c.prices)prices=c.prices;
-    if(c.info)info=c.info;
-    if(c.texts)texts=c.texts;
-    if(c.extras)extras=c.extras;
-    if(c.imgs)imgs=c.imgs;
-    if(c.svp)svp=c.svp;
-    Object.keys(svNames).forEach(function(k){if(!svp[k])svp[k]=[]});
-    Object.keys(ORIG).forEach(function(k){IMG[k]=imgs[k]||ORIG[k]});
-    try{
-      localStorage.setItem('kimbo.prices',JSON.stringify(prices));
-      localStorage.setItem('kimbo.info',JSON.stringify(info));
-      localStorage.setItem('kimbo.texts',JSON.stringify(texts));
-      localStorage.setItem('kimbo.extras',JSON.stringify(extras));
-      localStorage.setItem('kimbo.imgs',JSON.stringify(imgs));
-      localStorage.setItem('kimbo.svp',JSON.stringify(svp));
-    }catch(e){}
-    refreshImgs();renderGallery();initTexts();renderSvp();renderPrices();renderContacts();
-    if(adminOpen&&adminReady)renderAdmin();
-  }
-  async function persistSiteContent(){
-    if(!supabaseClient||!adminReady||!adminUser)return false;
-    cloudSaveQueue=cloudSaveQueue.then(async function(){
-      var ready=await uploadDataImages(currentSiteContent(),'kimbo');
-      var result=await supabaseClient.from('site_content').upsert({id:1,content:ready,updated_at:new Date().toISOString()},{onConflict:'id'});
-      if(result.error){console.error('Erro ao sincronizar conteúdo:',result.error);return false;}
-      applyCloudContent(ready);
-      needsCloudMigration=false;
-      return true;
-    }).catch(function(err){console.error('Erro ao sincronizar conteúdo:',err);return false;});
-    return await cloudSaveQueue;
-  }
-  async function startCloudContent(){
-    if(!supabaseClient)return;
-    try{
-      var result=await supabaseClient.from('site_content').select('content,updated_at').eq('id',1).maybeSingle();
-      if(result.error)throw result.error;
-      var c=result.data&&result.data.content;
-      if(c&&Object.keys(c).length){applyCloudContent(c);needsCloudMigration=false;}
-      else{needsCloudMigration=true;}
-      cloudChannel=supabaseClient.channel('kimbo-site-content').on('postgres_changes',{event:'UPDATE',schema:'public',table:'site_content',filter:'id=eq.1'},function(payload){
-        var incoming=payload.new&&payload.new.content;
-        if(incoming&&Object.keys(incoming).length)applyCloudContent(incoming);
-      }).subscribe();
-    }catch(err){console.error('Não foi possível carregar conteúdo do Supabase:',err);toast('Não foi possível carregar as alterações online. A mostrar os dados guardados neste dispositivo.');}
-  }
-
   /* Ampliar fotografias ao clicar */
   document.addEventListener('click',function(e){
     var fg=e.target.closest&&e.target.closest('.gallery figure');
@@ -982,7 +958,7 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
   async function recordVisit(){
     if(!supabaseClient)return;
     try{
-      var path=location.hash||'#inicio';
+      var path=location.hash||'#acesso';
       var key='kimbo.visit.'+path;
       if(sessionStorage.getItem(key))return;
       var r=await supabaseClient.from('visitors').insert({page_path:path});
@@ -993,9 +969,9 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
   }
 
   /* Rotas */
-  var views=['inicio','servico-piscina','servico-bar','servico-salao','servicos','galeria','contactos','entrar','admin'];
+  var views=['acesso','inicio','servico-piscina','servico-bar','servico-salao','servicos','galeria','contactos','entrar','admin'];
   function route(){
-    var h=location.hash.slice(1);if(views.indexOf(h)<0)h='inicio';
+    var h=location.hash.slice(1);if(!h)h=passwordRecoveryMode?'admin':'acesso';if(views.indexOf(h)<0)h='inicio';document.body.classList.toggle('on-gate',h==='acesso');
     $$('.view').forEach(function(v){v.hidden=v.dataset.view!==h});
     $$('[data-nav]').forEach(function(a){if(a.dataset.nav===(h.indexOf('servico-')===0?'servicos':h))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     if(h==='admin'){
@@ -1021,7 +997,9 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
   }
 
   if(passwordRecoveryMode)showPasswordRecovery(true);
-  (async function(){await startCloudContent();initTexts();renderSvp();renderPrices();renderContacts();route();})();
+  function floaty(el){if(!el||el.querySelector('.l'))return;var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n=[],t;while(t=tw.nextNode())n.push(t);n.forEach(function(t){var f=document.createDocumentFragment();t.nodeValue.split(/(\s+)/).forEach(function(x){if(!x)return;if(/^\s+$/.test(x)){f.appendChild(document.createTextNode(x));return}var w=document.createElement('span');w.className='w';x.split('').forEach(function(c){var s=document.createElement('span');s.className='l';s.textContent=c;w.appendChild(s)});f.appendChild(w)});t.parentNode.replaceChild(f,t)})}
+  function floatAll(){$$('[data-view=inicio] .hero h1,[data-view=inicio] .hero .sub,[data-view=inicio] .head .eyebrow,[data-view=inicio] .head h2,[data-view=inicio] .head .lead,[data-view=inicio] .card h3,[data-view=inicio] .card .body p').forEach(floaty)}
+  initTexts();floatAll();renderSvp();renderPrices();renderContacts();route();
 })();
 </script>
 
