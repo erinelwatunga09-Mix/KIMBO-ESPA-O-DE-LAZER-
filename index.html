@@ -41,37 +41,6 @@ nav a[aria-current="page"]{background:var(--deep);color:#fff}
 nav a.cta{background:var(--gold);color:var(--deep);font-weight:500}
 nav a.cta[aria-current="page"]{background:var(--deep);color:#fff}
 
-/* Letras que flutuam ao passar o cursor (página inicial) */
-.w{display:inline-block;white-space:nowrap}
-.l{display:inline-block;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
-.l:hover{transform:translateY(-.22em)}
-@media (prefers-reduced-motion:reduce){.l:hover{transform:none}}
-
-/* Página de entrada: escolher Cliente ou Administrador */
-.on-gate .top,.on-gate footer{display:none}
-.gate{position:relative;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:calc(2rem + env(safe-area-inset-top,0px)) 1rem calc(2rem + env(safe-area-inset-bottom,0px));isolation:isolate;overflow:hidden;color:#fff;text-align:center}
-.gate>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.gate::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,53,40,.55),rgba(7,53,40,.9))}
-.gate-in{width:100%;max-width:860px}
-.gate h1{color:#fff;margin:.3rem 0 .6rem}
-.gate .sub{color:rgba(255,255,255,.88);margin:0 auto;max-width:46ch}
-.gate-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;margin-top:2rem}
-.gate-card{background:#fff;color:var(--deep);border-radius:22px;padding:1.8rem 1.4rem;text-decoration:none;display:grid;gap:.7rem;justify-items:center;box-shadow:0 30px 60px -30px rgba(0,0,0,.55);transition:transform .25s ease}
-.gate-card:hover,.gate-card:focus-visible{transform:translateY(-5px)}
-.gate-card svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.gate-card h2{margin:0}
-.gate-card p{margin:0;opacity:.8;font-size:.95rem}
-.gate-card .btn{margin-top:.4rem;pointer-events:none}
-@media (prefers-reduced-motion:reduce){.gate-card{transition:none}.gate-card:hover{transform:none}}
-
-/* Separadores (Serviços) */
-.tabs{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin:1.6rem auto 0}
-.tabs button{flex:1 1 auto;min-width:7.5rem;max-width:15rem;border:1px solid var(--line);background:#fff;color:var(--deep);border-radius:999px;padding:.8rem 1.3rem;font:inherit;font-weight:500;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.tabs button:hover{border-color:var(--leaf)}
-@media (max-width:480px){.tabs{gap:.4rem;flex-wrap:nowrap}.tabs button{min-width:0;padding:.7rem .6rem;font-size:.9rem}}
-.tabs button[aria-selected="true"]{background:var(--deep);color:#fff;border-color:var(--deep)}
-.tabs button:focus-visible{outline:2px solid var(--gold,#C9A24B);outline-offset:2px}
-
 /* Botões */
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.6rem;border-radius:999px;border:1.5px solid transparent;font:500 1rem var(--body);cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
 .btn:hover{transform:translateY(-2px)}
@@ -289,9 +258,27 @@ footer small{display:block;opacity:.75;margin-top:.3rem}
       <span class="pin rise"><svg width="14" height="14"><use href="#pin"/></svg> Bié, Angola</span>
       <h1 class="rise d1">KIMBO – Onde os melhores <em>momentos</em> acontecem</h1>
       <p class="sub rise d2">Lazer, diversão e celebrações num único lugar</p>
+      <div class="actions rise d3">
+        <a class="btn btn-gold" href="#servicos">Conheça os nossos serviços</a>
+      </div>
     </div>
   </section>
 
+  <section class="block wrap">
+    <div class="head">
+      <span class="eyebrow">Os nossos serviços</span>
+      <h2>O KIMBO ESPAÇO DE LAZER</h2>
+      <p class="lead">Mergulhe na piscina, brinde no bar. O KIMBO é um espaço para reunir família e amigos com conforto e cuidado.</p>
+    </div>
+    <div class="cards">
+      <article class="card"><div class="scene sc-pool"><img data-src-img="piscina-1" alt="Piscina com bar e zona de estar ao entardecer" loading="lazy"></div>
+        <div class="body"><h3>Piscina</h3><p>Águas limpas, sombra e espreguiçadeiras para um dia inteiro de descanso em família.</p><a class="btn btn-dark btn-sm" href="#servico-piscina">Ver serviço</a></div></article>
+      <article class="card"><div class="scene sc-bar"><img data-src-img="bar-2" alt="Cocktails coloridos com frutas e hortelã" style="object-position:50% 48%" loading="lazy"></div>
+        <div class="body"><h3>Bar</h3><p>Bebidas geladas, cocktails da casa e pratos servidos num ambiente descontraído.</p><a class="btn btn-dark btn-sm" href="#servico-bar">Ver serviço</a></div></article>
+      <article class="card"><div class="scene sc-hall"><img data-src-img="salao-1" alt="Salão de festas com lustres, mesas decoradas e flores" style="object-position:50% 35%" loading="lazy"></div>
+        <div class="body"><h3>Salão de festas</h3><p>Aniversários, casamentos e eventos especiais com espaço amplo e organização à medida.</p><a class="btn btn-dark btn-sm" href="#servico-salao">Ver serviço</a></div></article>
+    </div>
+  </section>
 
 
 </div>
@@ -300,15 +287,9 @@ footer small{display:block;opacity:.75;margin-top:.3rem}
 <div class="view" data-view="servicos" hidden>
   <div class="wrap" style="padding-top:3.5rem">
     <div class="head"><span class="eyebrow">Serviços</span><h1 style="font-size:clamp(2.4rem,6vw,4rem)">Tudo o que o KIMBO oferece</h1><p class="lead">Horários e preços abaixo são valores de exemplo, para substituir pelos reais.</p></div>
-    <div class="tabs" role="tablist" aria-label="Serviços do KIMBO">
-      <button type="button" role="tab" id="tab-piscina" data-tab="piscina" aria-selected="true">Piscina</button>
-      <button type="button" role="tab" id="tab-bar" data-tab="bar" aria-selected="false" tabindex="-1">Bar</button>
-      <button type="button" role="tab" id="tab-salao" data-tab="salao" aria-selected="false" tabindex="-1">Salão de festas</button>
-    </div>
-
   </div>
 
-  <div class="wrap svc" id="piscina" data-panel="piscina">
+  <div class="wrap svc" id="piscina">
     <div class="scene sc-pool"><img data-src-img="piscina-2" alt="Piscina com espreguiçadeiras e bar de palha" loading="lazy"></div>
     <div class="txt">
       <span class="eyebrow">Lazer</span><h2>Piscina</h2>
@@ -316,11 +297,10 @@ footer small{display:block;opacity:.75;margin-top:.3rem}
       <span class="hours">Horário (exemplo): terça a domingo, 09:00 – 19:00</span>
       <ul class="prices" data-group="piscina"></ul>
       <ul class="facts"><li>Crianças sempre acompanhadas por um adulto.</li><li>Duche obrigatório antes de entrar na água.</li><li>Não é permitido vidro na zona da piscina.</li></ul>
-        <a class="btn btn-dark btn-sm" href="#servico-piscina" style="width:fit-content">Ver página completa</a>
     </div>
   </div>
 
-  <div class="band" data-panel="bar"><div class="wrap svc" id="bar">
+  <div class="band"><div class="wrap svc" id="bar">
     <div class="scene sc-bar"><img data-src-img="bar-2" alt="Cocktails coloridos com frutas e hortelã" style="object-position:50% 45%" loading="lazy"></div>
     <div class="txt">
       <span class="eyebrow">Sabores</span><h2>Bar</h2>
@@ -328,11 +308,10 @@ footer small{display:block;opacity:.75;margin-top:.3rem}
       <span class="hours">Horário (exemplo): todos os dias, 11:00 – 00:00</span>
       <ul class="prices" data-group="bar"></ul>
       <ul class="facts"><li>Cerveja, vinho, refrigerantes, sumos naturais e cocktails.</li><li>Petiscos, grelhados e prato do dia.</li><li>Música ao vivo em datas especiais.</li></ul>
-        <a class="btn btn-dark btn-sm" href="#servico-bar" style="width:fit-content">Ver página completa</a>
     </div>
   </div></div>
 
-  <div class="wrap svc" id="salao" data-panel="salao">
+  <div class="wrap svc" id="salao">
     <div class="scene sc-hall"><img data-src-img="salao-2" alt="Mesa de casamento decorada no salão de festas" style="object-position:50% 55%" loading="lazy"></div>
     <div class="txt">
       <span class="eyebrow">Celebrações</span><h2>Salão de festas</h2>
@@ -340,7 +319,6 @@ footer small{display:block;opacity:.75;margin-top:.3rem}
       <span class="hours">Disponível sob reserva, com marcação antecipada</span>
       <ul class="prices" data-group="salao"></ul>
       <ul class="facts"><li>Aniversários, casamentos e festas privadas.</li><li>Mesas, cadeiras e som disponíveis (confirmar no pedido).</li><li>Possibilidade de usar a piscina e o bar no mesmo evento.</li></ul>
-        <a class="btn btn-dark btn-sm" href="#servico-salao" style="width:fit-content">Ver página completa</a>
     </div>
   </div>
 </div>
@@ -452,32 +430,6 @@ footer small{display:block;opacity:.75;margin-top:.3rem}
   </div>
 </div>
 
-<!-- ACESSO (página de entrada) -->
-<div class="view" data-view="acesso" hidden>
-  <section class="gate">
-    <img data-src-img="piscina-2" alt="Piscina do KIMBO com bar de palha e espreguiçadeiras" fetchpriority="high">
-    <div class="gate-in">
-      <span class="pin"><svg width="14" height="14"><use href="#pin"/></svg> Bié, Angola</span>
-      <h1>KIMBO – Espaço de Lazer</h1>
-      <p class="sub">Escolha como quer entrar.</p>
-      <div class="gate-cards">
-        <a class="gate-card" href="#entrar">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
-          <h2>Cliente</h2>
-          <p>Veja os serviços, preços, fotografias e contactos do KIMBO.</p>
-          <span class="btn btn-gold">Entrar como cliente</span>
-        </a>
-        <a class="gate-card" href="#admin">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
-          <h2>Administrador</h2>
-          <p>Área reservada ao proprietário. Requer e-mail e palavra-passe.</p>
-          <span class="btn btn-dark">Entrar como administrador</span>
-        </a>
-      </div>
-    </div>
-  </section>
-</div>
-
 <!-- ENTRAR -->
 <div class="view" data-view="entrar" hidden>
   <div class="wrap enter">
@@ -491,14 +443,12 @@ footer small{display:block;opacity:.75;margin-top:.3rem}
           <div class="msg err" id="enter-err" hidden>Escreva o seu nome para continuar.</div>
           <button class="btn btn-gold" type="submit" style="justify-content:center">Entrar</button>
         </form>
-        <p style="margin-top:1rem"><a class="btn btn-line btn-sm" href="#acesso">← Escolher outro acesso</a></p>
       </div>
       <div class="welcome" id="enter-ok" hidden>
         <span class="eyebrow">Bem-vindo</span>
         <h2>Olá, <span id="who"></span>!</h2>
         <p class="lead">Estamos felizes por o receber no KIMBO. Veja o que preparámos para si.</p>
-        <a class="btn btn-gold" href="#inicio">Ir para a página inicial</a>
-        <a class="btn btn-line btn-sm" href="#servicos">Ver os serviços</a>
+        <a class="btn btn-gold" href="#servicos">Ver os serviços</a>
         <button class="btn btn-line btn-sm" id="not-me" type="button">Entrar com outro nome</button>
       </div>
     </div>
@@ -510,7 +460,6 @@ footer small{display:block;opacity:.75;margin-top:.3rem}
   <div class="admin"><div class="wrap">
     <div id="adm-gate" class="enter" style="min-height:50vh">
       <div class="panel">
-        <p style="margin:0 0 1rem"><a class="btn btn-line btn-sm" href="#acesso">← Escolher outro acesso</a></p>
         <span class="eyebrow">Área administrativa</span>
         <h2>Painel KIMBO</h2>
         <p class="lead" style="margin:0 auto">Acesso reservado à gestão. Entre com o e-mail e a palavra-passe do administrador.</p>
@@ -579,6 +528,12 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
     get:function(k,d){try{var v=localStorage.getItem('kimbo.'+k);if(v)return JSON.parse(v)}catch(e){}return k in mem?mem[k]:d},
     set:function(k,v){mem[k]=v;try{localStorage.setItem('kimbo.'+k,JSON.stringify(v))}catch(e){}}
   };
+  /* Sincronização segura do conteúdo entre todos os dispositivos */
+  var cloudApplying=false;
+  var cloudStarted=false;
+  var cloudSaveQueue=Promise.resolve();
+  var cloudSaveTimer=null;
+  var cloudLastError='';
   var DEF_PRICES=[
     {g:'piscina',l:'Entrada adulto (dia inteiro)',p:3000},{g:'piscina',l:'Entrada criança (até 12 anos)',p:1500},{g:'piscina',l:'Pacote família (2 adultos + 2 crianças)',p:8000},
     {g:'bar',l:'Cerveja nacional',p:800},{g:'bar',l:'Sumo natural',p:1200},{g:'bar',l:'Cocktail da casa',p:3000},{g:'bar',l:'Prato do dia',p:5000},
@@ -610,7 +565,7 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
   function toTile(e){return {c:'sc-deck',t:e.t,img:e.src}}
   function galleryHTML(list){return list.map(function(t){return '<figure class="scene '+t.c+(t.w?' wide':'')+'" style="margin:0'+(t.bg?';background:'+t.bg:'')+'">'+art(t)+'<span class="tag">'+esc(t.t)+'</span></figure>'}).join('')}
   function renderGallery(){$('#gal-full').innerHTML=galleryHTML(tiles.concat(extras.map(toTile)))}
-  function saveExtras(list){extras=list;mem.extras=list;try{localStorage.setItem('kimbo.extras',JSON.stringify(list));return true}catch(e){return false}}
+  function saveExtras(list){extras=list;mem.extras=list;try{localStorage.setItem('kimbo.extras',JSON.stringify(list));scheduleCloudSave();return true}catch(e){scheduleCloudSave();return false}}
   function shrink(file,mx,q){return new Promise(function(res){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,(mx||1200)/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);try{res(c.toDataURL('image/jpeg',q||0.8))}catch(e){res(null)}};im.onerror=function(){res(null)};im.src=r.result};r.onerror=function(){res(null)};r.readAsDataURL(file)})}
   renderGallery();
 
@@ -718,6 +673,7 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
     adminReady=true;
     adminOpen=true;
     renderAdmin();
+    migrateLocalContentIfCloudEmpty();
     return true;
   }
 
@@ -845,7 +801,7 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
     $('#adm-logout').addEventListener('click',async function(){
       if(supabaseClient)await supabaseClient.auth.signOut();
       adminOpen=false;adminReady=false;adminUser=null;renderAdmin();
-      location.hash='acesso';
+      location.hash='inicio';
       toast('Sessão administrativa terminada.');
     });
 
@@ -875,13 +831,13 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
         toast(ok?added.length+' fotografia(s) adicionada(s) à galeria.':'Adicionada, mas o navegador está cheio e não vai guardar ao fechar.');
       });
     });
-    $('#f-prices').addEventListener('submit',function(e){e.preventDefault();prices.forEach(function(p,i){var v=parseInt($('#pr'+i).value,10);if(!isNaN(v)&&v>=0)p.p=v});store.set('prices',prices);renderPrices();toast('Preços atualizados no site.')});
-    $('#f-info').addEventListener('submit',function(e){e.preventDefault();info={tel:$('#i-tel').value.trim(),wa:$('#i-wa').value.trim(),ig:$('#i-ig').value.trim(),fb:$('#i-fb').value.trim()};store.set('info',info);renderContacts();toast('Informações atualizadas no site.')});
+    $('#f-prices').addEventListener('submit',function(e){e.preventDefault();prices.forEach(function(p,i){var v=parseInt($('#pr'+i).value,10);if(!isNaN(v)&&v>=0)p.p=v});store.set('prices',prices);scheduleCloudSave();renderPrices();toast('Preços atualizados no site.')});
+    $('#f-info').addEventListener('submit',function(e){e.preventDefault();info={tel:$('#i-tel').value.trim(),wa:$('#i-wa').value.trim(),ig:$('#i-ig').value.trim(),fb:$('#i-fb').value.trim()};store.set('info',info);scheduleCloudSave();renderContacts();toast('Informações atualizadas no site.')});
   }
 
   /* Edição: fotografias e textos */
   var imgs=store.get('imgs',{});
-  function saveImgs(){try{localStorage.setItem('kimbo.imgs',JSON.stringify(imgs));return true}catch(e){return false}}
+  function saveImgs(){try{localStorage.setItem('kimbo.imgs',JSON.stringify(imgs));scheduleCloudSave();return true}catch(e){scheduleCloudSave();return false}}
   function refreshImgs(){$$('img[data-src-img]').forEach(function(i){i.src=IMG[i.getAttribute('data-src-img')]});tiles.forEach(function(t){if(t.k)t.img=IMG[t.k]});renderGallery()}
   function swapSite(k,file){shrink(file).then(function(src){if(!src){toast('Não foi possível ler a fotografia. Use JPG ou PNG.');return}IMG[k]=src;imgs[k]=src;mem.imgs=imgs;var ok=saveImgs();refreshImgs();renderAdmin();toast(ok?'Fotografia trocada em todo o site.':'Trocada, mas o navegador está cheio e não vai guardar ao fechar.')})}
   function resetSite(k){IMG[k]=ORIG[k];delete imgs[k];mem.imgs=imgs;saveImgs();refreshImgs();renderAdmin();toast('Fotografia original reposta.')}
@@ -892,9 +848,12 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
   function F(g,id,l,sel,o){textFields.push({g:g,id:id,l:l,sel:sel,rich:o&&o.rich,long:o&&o.long})}
   F('Página inicial','h-h1','Título principal (use *palavra* para itálico dourado)','[data-view=inicio] .hero h1',{rich:1});
   F('Página inicial','h-sub','Frase abaixo do título','[data-view=inicio] .hero .sub',{long:1});
+  F('Página inicial','h-h2','Título da secção de serviços','[data-view=inicio] .head h2');
+  F('Página inicial','h-lead','Texto de apresentação','[data-view=inicio] .head .lead',{long:1});
   [['piscina','Piscina'],['bar','Bar'],['salao','Salão de festas']].forEach(function(s,i){
     var k=s[0],g=s[1],v='[data-view=servico-'+k+']',c='[data-view=inicio] .card:nth-child('+(i+1)+')',q='#'+k;
     F(g,k+'-n','Nome do serviço',[c+' h3',v+' .sv-hero h1',q+' h2','[data-view^=servico-] .sv-more a[href="#servico-'+k+'"]'].join(','));
+    F(g,k+'-c','Descrição curta (cartão da página inicial)',c+' .body p',{long:1});
     F(g,k+'-s','Frase de destaque (topo da página do serviço)',v+' .sv-hero .sub',{long:1});
     F(g,k+'-d1','Descrição completa, parágrafo 1',v+' .sv-body .txt p:nth-of-type(1)',{long:1});
     F(g,k+'-d2','Descrição completa, parágrafo 2',v+' .sv-body .txt p:nth-of-type(2)',{long:1});
@@ -906,7 +865,7 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
   F('Outras páginas','gal-note','Nota da página Galeria','[data-view=galeria] .note',{long:1});
   F('Outras páginas','foot','Texto do rodapé','footer small');
   function richHTML(v){return esc(v).replace(/\*(.+?)\*/g,'<em>$1</em>')}
-  function setText(f,v){$$(f.sel).forEach(function(el){if(f.rich)el.innerHTML=richHTML(v);else el.textContent=v;if(el.closest('[data-view=inicio]'))floaty(el)})}
+  function setText(f,v){$$(f.sel).forEach(function(el){if(f.rich)el.innerHTML=richHTML(v);else el.textContent=v})}
   function initTexts(){textFields.forEach(function(f){var e=$(f.sel);f.def=!e?'':f.rich?e.innerHTML.replace(/<em>(.*?)<\/em>/g,'*$1*'):e.textContent.trim();if(texts[f.id])setText(f,texts[f.id])})}
   function textPanel(){
     var groups=[],map={};textFields.forEach(function(f){if(!map[f.g]){map[f.g]=[];groups.push(f.g)}map[f.g].push(f)});
@@ -916,15 +875,15 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
     $$('[data-swap]',app).forEach(function(i){i.addEventListener('change',function(){if(i.files[0])swapSite(i.getAttribute('data-swap'),i.files[0])})});
     $$('[data-swapx]',app).forEach(function(i){i.addEventListener('change',function(){if(i.files[0])swapExtra(i.getAttribute('data-swapx'),i.files[0])})});
     $$('[data-rst]',app).forEach(function(b){b.addEventListener('click',function(){resetSite(b.getAttribute('data-rst'))})});
-    $('#f-texts').addEventListener('submit',function(e){e.preventDefault();var n={};textFields.forEach(function(f){var v=$('#tx-'+f.id).value.trim();if(v&&v!==f.def)n[f.id]=v;setText(f,v||f.def)});texts=n;store.set('texts',texts);toast('Textos atualizados no site.')});
-    $('#t-reset').addEventListener('click',function(){texts={};store.set('texts',texts);textFields.forEach(function(f){setText(f,f.def)});renderAdmin();toast('Textos originais repostos.')});
+    $('#f-texts').addEventListener('submit',function(e){e.preventDefault();var n={};textFields.forEach(function(f){var v=$('#tx-'+f.id).value.trim();if(v&&v!==f.def)n[f.id]=v;setText(f,v||f.def)});texts=n;store.set('texts',texts);scheduleCloudSave();toast('Textos atualizados no site.')});
+    $('#t-reset').addEventListener('click',function(){texts={};store.set('texts',texts);scheduleCloudSave();textFields.forEach(function(f){setText(f,f.def)});renderAdmin();toast('Textos originais repostos.')});
   }
 
   /* Fotografias dos serviços (várias por serviço) */
   var svp=store.get('svp',{});
   var svNames={piscina:'Piscina',bar:'Bar',salao:'Salão de festas'};
   Object.keys(svNames).forEach(function(k){if(!svp[k])svp[k]=[]});
-  function saveSvp(){mem.svp=svp;try{localStorage.setItem('kimbo.svp',JSON.stringify(svp));return true}catch(e){return false}}
+  function saveSvp(){mem.svp=svp;try{localStorage.setItem('kimbo.svp',JSON.stringify(svp));scheduleCloudSave();return true}catch(e){scheduleCloudSave();return false}}
   function renderSvp(){Object.keys(svNames).forEach(function(k){var g=$('[data-view=servico-'+k+'] .gallery');if(!g)return;$$('.xtra',g).forEach(function(n){n.remove()});g.insertAdjacentHTML('beforeend',svp[k].map(function(x){return '<figure class="scene sc-deck xtra" style="margin:0"><img src="'+x.src+'" alt="'+attr(x.t)+'" loading="lazy"><span class="tag">'+esc(x.t)+'</span></figure>'}).join(''))})}
   function svcPhotoPanel(){
     return '<div class="panel" style="margin-bottom:1.2rem"><h3>Fotografias dos serviços</h3><p class="empty" style="margin-bottom:1rem">Adicione várias fotografias de cada serviço de uma só vez. Elas aparecem na página própria do serviço, junto às que já existem.</p>'+Object.keys(svNames).map(function(k){var n=svNames[k],l=svp[k];
@@ -957,7 +916,7 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
   async function recordVisit(){
     if(!supabaseClient)return;
     try{
-      var path=location.hash||'#acesso';
+      var path=location.hash||'#inicio';
       var key='kimbo.visit.'+path;
       if(sessionStorage.getItem(key))return;
       var r=await supabaseClient.from('visitors').insert({page_path:path});
@@ -968,10 +927,9 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
   }
 
   /* Rotas */
-  var views=['acesso','inicio','servico-piscina','servico-bar','servico-salao','servicos','galeria','contactos','entrar','admin'];
-  var firstLoad=true;
+  var views=['inicio','servico-piscina','servico-bar','servico-salao','servicos','galeria','contactos','entrar','admin'];
   function route(){
-    var h=location.hash.slice(1);if(!h)h=passwordRecoveryMode?'admin':'acesso';if(firstLoad){firstLoad=false;if(!(passwordRecoveryMode||/type=recovery/.test(location.hash))){h='acesso';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}if(views.indexOf(h)<0)h='inicio';document.body.classList.toggle('on-gate',h==='acesso');
+    var h=location.hash.slice(1);if(views.indexOf(h)<0)h='inicio';
     $$('.view').forEach(function(v){v.hidden=v.dataset.view!==h});
     $$('[data-nav]').forEach(function(a){if(a.dataset.nav===(h.indexOf('servico-')===0?'servicos':h))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
     if(h==='admin'){
@@ -996,12 +954,128 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
     });
   }
 
+  /* =========================================================
+     CONTEÚDO NA NUVEM: preços, contactos, textos e fotografias
+     As imagens são enviadas para o bucket público site-photos.
+     Só um administrador autenticado pode gravar.
+     ========================================================= */
+  function currentSiteContent(){
+    return {prices:prices,info:info,extras:extras,imgs:imgs,texts:texts,svp:svp};
+  }
+
+  function isEmptyCloudContent(c){
+    return !c || typeof c!=='object' || !Object.keys(c).length;
+  }
+
+  async function uploadCloudImages(value,path){
+    if(typeof value==='string' && value.indexOf('data:image/')===0){
+      var response=await fetch(value);
+      var blob=await response.blob();
+      var ext=blob.type==='image/png'?'png':'jpg';
+      var safe=String(path||'foto').replace(/[^a-zA-Z0-9_-]/g,'-').slice(0,90);
+      var filePath='site/'+safe+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,9)+'.'+ext;
+      var uploaded=await supabaseClient.storage.from('site-photos').upload(filePath,blob,{contentType:blob.type||'image/jpeg',upsert:false});
+      if(uploaded.error)throw uploaded.error;
+      return supabaseClient.storage.from('site-photos').getPublicUrl(filePath).data.publicUrl;
+    }
+    if(Array.isArray(value)){
+      var arr=[];
+      for(var i=0;i<value.length;i++)arr.push(await uploadCloudImages(value[i],path+'-'+i));
+      return arr;
+    }
+    if(value && typeof value==='object'){
+      var out={};
+      for(var key of Object.keys(value))out[key]=await uploadCloudImages(value[key],path+'-'+key);
+      return out;
+    }
+    return value;
+  }
+
+  async function writeCloudContent(){
+    if(!supabaseClient || !adminReady || !adminUser || cloudApplying)return;
+    var prepared=await uploadCloudImages(currentSiteContent(),'kimbo');
+    var result=await supabaseClient.from('site_content').upsert({id:1,content:prepared,updated_at:new Date().toISOString()},{onConflict:'id'});
+    if(result.error)throw result.error;
+    cloudLastError='';
+  }
+
+  function scheduleCloudSave(){
+    if(cloudApplying || !supabaseClient || !adminReady || !adminUser)return;
+    if(cloudSaveTimer)clearTimeout(cloudSaveTimer);
+    cloudSaveTimer=setTimeout(function(){
+      cloudSaveTimer=null;
+      cloudSaveQueue=cloudSaveQueue.then(writeCloudContent).catch(function(error){
+        console.error('Erro ao sincronizar o conteúdo do KIMBO:',error);
+        if(cloudLastError!==String(error&&error.message||error)){
+          cloudLastError=String(error&&error.message||error);
+          toast('Não foi possível sincronizar. Verifique a ligação à internet.');
+        }
+      });
+    },500);
+  }
+
+  function applyCloudContent(content){
+    if(isEmptyCloudContent(content))return;
+    cloudApplying=true;
+    try{
+      if(Object.prototype.hasOwnProperty.call(content,'prices')){prices=content.prices||DEF_PRICES;store.set('prices',prices)}
+      if(Object.prototype.hasOwnProperty.call(content,'info')){info=content.info||info;store.set('info',info)}
+      if(Object.prototype.hasOwnProperty.call(content,'extras')){extras=Array.isArray(content.extras)?content.extras:[];store.set('extras',extras)}
+      if(Object.prototype.hasOwnProperty.call(content,'imgs')){
+        imgs=content.imgs||{};store.set('imgs',imgs);
+        Object.keys(imgs).forEach(function(k){if(Object.prototype.hasOwnProperty.call(IMG,k))IMG[k]=imgs[k]});
+      }
+      if(Object.prototype.hasOwnProperty.call(content,'texts')){texts=content.texts||{};store.set('texts',texts)}
+      if(Object.prototype.hasOwnProperty.call(content,'svp')){svp=content.svp||{};Object.keys(svNames).forEach(function(k){if(!Array.isArray(svp[k]))svp[k]=[]});store.set('svp',svp)}
+      renderPrices();renderContacts();refreshImgs();renderSvp();initTexts();
+      if(adminOpen)renderAdmin();
+    }catch(error){console.error('Erro ao aplicar conteúdo da nuvem:',error)}
+    finally{cloudApplying=false}
+  }
+
+  async function loadCloudContent(){
+    if(!supabaseClient)return null;
+    var result=await supabaseClient.from('site_content').select('content').eq('id',1).maybeSingle();
+    if(result.error)throw result.error;
+    return result.data?result.data.content:null;
+  }
+
+  async function migrateLocalContentIfCloudEmpty(){
+    if(!supabaseClient || !adminReady || !adminUser)return;
+    try{
+      var content=await loadCloudContent();
+      if(isEmptyCloudContent(content)){
+        await writeCloudContent();
+        toast('Conteúdo atual do KIMBO guardado na nuvem.');
+      }else{
+        applyCloudContent(content);
+      }
+    }catch(error){
+      console.error('Erro ao preparar sincronização:',error);
+      toast('Não foi possível carregar a informação da nuvem.');
+    }
+  }
+
+  async function startCloudContent(){
+    if(!supabaseClient || cloudStarted)return;
+    cloudStarted=true;
+    try{
+      var content=await loadCloudContent();
+      if(!isEmptyCloudContent(content))applyCloudContent(content);
+    }catch(error){console.error('Não foi possível carregar conteúdo público:',error)}
+    try{
+      supabaseClient.channel('kimbo-site-content')
+        .on('postgres_changes',{event:'*',schema:'public',table:'site_content',filter:'id=eq.1'},function(payload){
+          var next=payload.new&&payload.new.content;
+          if(!isEmptyCloudContent(next))applyCloudContent(next);
+        })
+        .subscribe();
+    }catch(error){console.error('Erro ao iniciar atualização em tempo real:',error)}
+  }
+
   if(passwordRecoveryMode)showPasswordRecovery(true);
-  function floaty(el){if(!el||el.querySelector('.l'))return;var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n=[],t;while(t=tw.nextNode())n.push(t);n.forEach(function(t){var f=document.createDocumentFragment();t.nodeValue.split(/(\s+)/).forEach(function(x){if(!x)return;if(/^\s+$/.test(x)){f.appendChild(document.createTextNode(x));return}var w=document.createElement('span');w.className='w';x.split('').forEach(function(c){var s=document.createElement('span');s.className='l';s.textContent=c;w.appendChild(s)});f.appendChild(w)});t.parentNode.replaceChild(f,t)})}
-  function floatAll(){$$('[data-view=inicio] .hero h1,[data-view=inicio] .hero .sub,[data-view=inicio] .head .eyebrow,[data-view=inicio] .head h2,[data-view=inicio] .head .lead,[data-view=inicio] .card h3,[data-view=inicio] .card .body p').forEach(floaty)}
-  function svcTab(k){['piscina','bar','salao'].forEach(function(s){var pn=$('[data-panel="'+s+'"]'),t=$('#tab-'+s);if(pn)pn.hidden=s!==k;if(t){t.setAttribute('aria-selected',s===k?'true':'false');t.tabIndex=s===k?0:-1}})}
-  (function(){var ks=['piscina','bar','salao'];$$('.tabs [data-tab]').forEach(function(b){b.addEventListener('click',function(){svcTab(b.dataset.tab)});b.addEventListener('keydown',function(e){var i=ks.indexOf(b.dataset.tab),n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:-1;if(n<0||n>2)return;e.preventDefault();svcTab(ks[n]);$('#tab-'+ks[n]).focus()})});svcTab('piscina')})();
-  initTexts();floatAll();renderSvp();renderPrices();renderContacts();route();
+  initTexts();renderSvp();renderPrices();renderContacts();route();
+  startCloudContent();
 })();
 </script>
 
