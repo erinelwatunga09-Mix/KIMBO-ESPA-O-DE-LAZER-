@@ -468,6 +468,14 @@ footer small{display:block;opacity:.75;margin-top:.3rem}
           <label for="a-pass">Palavra-passe<input id="a-pass" type="password" autocomplete="current-password" placeholder="••••••••" required></label>
           <div class="msg err" id="adm-login-msg" hidden></div>
           <button class="btn btn-dark" id="adm-open" type="submit" style="justify-content:center">Entrar no painel</button>
+          <button class="btn btn-line btn-sm" id="adm-forgot" type="button" style="justify-content:center">Esqueci a palavra-passe</button>
+        </form>
+        <form class="form" id="adm-recovery-form" style="margin-top:1.4rem" hidden>
+          <p class="lead" style="margin:0 auto">Escolha uma nova palavra-passe para a sua conta de administrador.</p>
+          <label for="adm-new-pass">Nova palavra-passe<input id="adm-new-pass" type="password" autocomplete="new-password" minlength="8" placeholder="Pelo menos 8 caracteres" required></label>
+          <label for="adm-confirm-pass">Confirmar palavra-passe<input id="adm-confirm-pass" type="password" autocomplete="new-password" minlength="8" placeholder="Repita a palavra-passe" required></label>
+          <div class="msg err" id="adm-recovery-msg" hidden></div>
+          <button class="btn btn-dark" id="adm-save-pass" type="submit" style="justify-content:center">Guardar nova palavra-passe</button>
         </form>
       </div>
     </div>
@@ -594,6 +602,20 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
   var adminOpen=false;
   var adminUser=null;
   var adminReady=false;
+  var passwordRecoveryMode=sessionStorage.getItem('kimbo.passwordRecovery')==='1';
+
+  function showPasswordRecovery(show){
+    $('#adm-login-form').hidden=!!show;
+    $('#adm-recovery-form').hidden=!show;
+    if(show){$('#adm-new-pass').focus();}
+  }
+
+  function setRecoveryMessage(message){
+    var el=$('#adm-recovery-msg');
+    if(!el)return;
+    el.textContent=message||'';
+    el.hidden=!message;
+  }
 
   function setAdminMessage(message){
     var el=$('#adm-login-msg');
@@ -649,6 +671,10 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
   }
 
   async function checkAdminSession(){
+    if(passwordRecoveryMode){
+      showPasswordRecovery(true);
+      return false;
+    }
     if(!supabaseClient){
       adminReady=false;
       adminOpen=false;
@@ -701,6 +727,45 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
       btn.disabled=false;
       btn.textContent='Entrar no painel';
     }
+  });
+
+  $('#adm-forgot').addEventListener('click',async function(){
+    setAdminMessage('');
+    if(!supabaseClient){setAdminMessage('O serviço de recuperação não está disponível. Verifique a configuração do Supabase.');return;}
+    var email=$('#a-user').value.trim();
+    if(!email){setAdminMessage('Escreva primeiro o seu endereço de e-mail no campo E-mail.');$('#a-user').focus();return;}
+    var btn=$('#adm-forgot');
+    btn.disabled=true;btn.textContent='A enviar...';
+    try{
+      var r=await supabaseClient.auth.resetPasswordForEmail(email,{
+        redirectTo:window.location.origin+window.location.pathname+'#admin'
+      });
+      if(r.error){console.error(r.error);setAdminMessage('Não foi possível enviar o e-mail. Confirme o endereço e as configurações de URL no Supabase.');return;}
+      sessionStorage.setItem('kimbo.passwordRecovery','1');
+      setAdminMessage('Enviámos um link de recuperação para o seu e-mail. Abra-o neste mesmo navegador e siga as instruções. Verifique também o Spam.');
+    }catch(err){console.error(err);setAdminMessage('Erro ao enviar o e-mail de recuperação. Tente novamente.');}
+    finally{btn.disabled=false;btn.textContent='Esqueci a palavra-passe';}
+  });
+
+  $('#adm-recovery-form').addEventListener('submit',async function(e){
+    e.preventDefault();setRecoveryMessage('');
+    if(!supabaseClient){setRecoveryMessage('O Supabase não está disponível.');return;}
+    var pass=$('#adm-new-pass').value,confirm=$('#adm-confirm-pass').value;
+    if(pass.length<8){setRecoveryMessage('A palavra-passe deve ter pelo menos 8 caracteres.');return;}
+    if(pass!==confirm){setRecoveryMessage('As palavras-passe não coincidem.');return;}
+    var btn=$('#adm-save-pass');btn.disabled=true;btn.textContent='A guardar...';
+    try{
+      var r=await supabaseClient.auth.updateUser({password:pass});
+      if(r.error){console.error(r.error);setRecoveryMessage('Não foi possível alterar a palavra-passe. Peça um novo link de recuperação.');return;}
+      sessionStorage.removeItem('kimbo.passwordRecovery');
+      passwordRecoveryMode=false;
+      $('#adm-new-pass').value='';$('#adm-confirm-pass').value='';
+      setRecoveryMessage('');
+      var sr=await supabaseClient.auth.getSession();
+      var ok=sr.data&&sr.data.session?await openAdminSession(sr.data.session):false;
+      if(!ok){showPasswordRecovery(false);setAdminMessage('Palavra-passe alterada. Entre agora com a nova palavra-passe.');}
+    }catch(err){console.error(err);setRecoveryMessage('Ocorreu um erro. Tente novamente.');}
+    finally{btn.disabled=false;btn.textContent='Guardar nova palavra-passe';}
   });
 
   var BASE_VIS=[42,55,48,63,90,134,118];
@@ -870,6 +935,11 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
   window.addEventListener('hashchange',route);
   if(supabaseClient){
     supabaseClient.auth.onAuthStateChange(function(event,session){
+      if(event==='PASSWORD_RECOVERY'){
+        passwordRecoveryMode=true;
+        sessionStorage.setItem('kimbo.passwordRecovery','1');
+        showPasswordRecovery(true);
+      }
       if(event==='SIGNED_OUT'){
         adminOpen=false;adminReady=false;adminUser=null;
         if(location.hash==='#admin')renderAdmin();
@@ -877,6 +947,7 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
     });
   }
 
+  if(passwordRecoveryMode)showPasswordRecovery(true);
   initTexts();renderSvp();renderPrices();renderContacts();route();
 })();
 </script>
