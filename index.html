@@ -41,6 +41,12 @@ nav a[aria-current="page"]{background:var(--deep);color:#fff}
 nav a.cta{background:var(--gold);color:var(--deep);font-weight:500}
 nav a.cta[aria-current="page"]{background:var(--deep);color:#fff}
 
+/* Letras que flutuam ao passar o cursor (página inicial) */
+.w{display:inline-block;white-space:nowrap}
+.l{display:inline-block;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.l:hover{transform:translateY(-.22em)}
+@media (prefers-reduced-motion:reduce){.l:hover{transform:none}}
+
 /* Botões */
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.6rem;border-radius:999px;border:1.5px solid transparent;font:500 1rem var(--body);cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
 .btn:hover{transform:translateY(-2px)}
@@ -258,9 +264,6 @@ footer small{display:block;opacity:.75;margin-top:.3rem}
       <span class="pin rise"><svg width="14" height="14"><use href="#pin"/></svg> Bié, Angola</span>
       <h1 class="rise d1">KIMBO – Onde os melhores <em>momentos</em> acontecem</h1>
       <p class="sub rise d2">Lazer, diversão e celebrações num único lugar</p>
-      <div class="actions rise d3">
-        <a class="btn btn-gold" href="#servicos">Conheça os nossos serviços</a>
-      </div>
     </div>
   </section>
 
@@ -858,7 +861,7 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
   F('Outras páginas','gal-note','Nota da página Galeria','[data-view=galeria] .note',{long:1});
   F('Outras páginas','foot','Texto do rodapé','footer small');
   function richHTML(v){return esc(v).replace(/\*(.+?)\*/g,'<em>$1</em>')}
-  function setText(f,v){$$(f.sel).forEach(function(el){if(f.rich)el.innerHTML=richHTML(v);else el.textContent=v})}
+  function setText(f,v){$$(f.sel).forEach(function(el){if(f.rich)el.innerHTML=richHTML(v);else el.textContent=v;if(el.closest('[data-view=inicio]'))floaty(el)})}
   function initTexts(){textFields.forEach(function(f){var e=$(f.sel);f.def=!e?'':f.rich?e.innerHTML.replace(/<em>(.*?)<\/em>/g,'*$1*'):e.textContent.trim();if(texts[f.id])setText(f,texts[f.id])})}
   function textPanel(){
     var groups=[],map={};textFields.forEach(function(f){if(!map[f.g]){map[f.g]=[];groups.push(f.g)}map[f.g].push(f)});
@@ -948,7 +951,9 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
   }
 
   if(passwordRecoveryMode)showPasswordRecovery(true);
-  initTexts();renderSvp();renderPrices();renderContacts();route();
+  function floaty(el){if(!el||el.querySelector('.l'))return;var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n=[],t;while(t=tw.nextNode())n.push(t);n.forEach(function(t){var f=document.createDocumentFragment();t.nodeValue.split(/(\s+)/).forEach(function(x){if(!x)return;if(/^\s+$/.test(x)){f.appendChild(document.createTextNode(x));return}var w=document.createElement('span');w.className='w';x.split('').forEach(function(c){var s=document.createElement('span');s.className='l';s.textContent=c;w.appendChild(s)});f.appendChild(w)});t.parentNode.replaceChild(f,t)})}
+  function floatAll(){$$('[data-view=inicio] .hero h1,[data-view=inicio] .hero .sub,[data-view=inicio] .head .eyebrow,[data-view=inicio] .head h2,[data-view=inicio] .head .lead,[data-view=inicio] .card h3,[data-view=inicio] .card .body p').forEach(floaty)}
+  initTexts();floatAll();renderSvp();renderPrices();renderContacts();route();
 })();
 </script>
 
