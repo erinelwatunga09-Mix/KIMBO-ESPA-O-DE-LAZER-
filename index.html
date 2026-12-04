@@ -55,7 +55,7 @@ nav a.cta[aria-current="page"]{background:var(--deep);color:#fff}
 .gate>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .gate::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,53,40,.55),rgba(7,53,40,.9))}
 .gate-in{width:100%;max-width:860px}
-.gate h1{color:#fff;margin:.3rem 0 .6rem}
+.gate h1{color:#fff;margin:.3rem 0 .6rem;text-transform:uppercase;letter-spacing:.04em}
 .gate .sub{color:rgba(255,255,255,.88);margin:0 auto;max-width:46ch}
 .gate-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;margin-top:2rem}
 .gate-card{background:#fff;color:var(--deep);border-radius:22px;padding:1.8rem 1.4rem;text-decoration:none;display:grid;gap:.7rem;justify-items:center;box-shadow:0 30px 60px -30px rgba(0,0,0,.55);transition:transform .25s ease}
@@ -219,10 +219,11 @@ td{padding:.65rem .6rem;border-bottom:1px solid var(--line)}
 .names span{background:var(--foam);color:var(--deep);padding:.2rem .7rem;border-radius:99px;font-size:.88rem}
 .empty{color:var(--muted);font-size:.92rem}
 .toast{position:fixed;left:50%;bottom:calc(1.4rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--deep);color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.92rem;z-index:40;max-width:calc(100vw - 32px);box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
-footer{background:var(--deep);color:#CFE6E0;padding-top:3rem;padding-bottom:calc(2rem + env(safe-area-inset-bottom,0px))}
-footer .wrap{display:flex;gap:1.5rem 3rem;justify-content:space-between;flex-wrap:wrap;align-items:end}
+footer{background:var(--deep);color:#CFE6E0;padding-top:2rem;padding-bottom:calc(2rem + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:flex;justify-content:center;align-items:center;text-align:center}
 footer b{font-family:var(--display);font-size:1.9rem;letter-spacing:.22em;color:#fff;font-weight:600}
-footer a{color:#F1D48A}
+footer a{color:#F1D48A;text-transform:uppercase;letter-spacing:.16em;font-size:.9rem;text-decoration:none}
+footer a:hover,footer a:focus-visible{text-decoration:underline}
 footer small{display:block;opacity:.75;margin-top:.3rem}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -267,7 +268,8 @@ footer small{display:block;opacity:.75;margin-top:.3rem}
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#inicio" aria-label="KIMBO, página inicial">
-      <img class="logo-img" data-src-img="logo" alt="O KIMBO – Espaço de Lazer" width="147" height="66">
+      <svg><use href="#palm"/></svg>
+      <span><b>KIMBO</b><small>ESPAÇO DE LAZER</small></span>
     </a>
     <nav aria-label="Principal">
       <ul>
@@ -538,8 +540,7 @@ footer small{display:block;opacity:.75;margin-top:.3rem}
 
 <footer>
   <div class="wrap">
-    <div><b>KIMBO</b><small>Espaço de lazer, bar e eventos · Bié, Angola</small></div>
-    <div><a href="#admin">Área administrativa</a></div>
+    <a href="#admin">Área administrativa</a>
   </div>
 </footer>
 <div class="toast" id="toast" hidden></div>
@@ -905,7 +906,6 @@ var ORIG=Object.assign({},IMG);try{var o=JSON.parse(localStorage.getItem("kimbo.
   });
   F('Outras páginas','srv-lead','Texto de topo da página Serviços','[data-view=servicos] .head .lead',{long:1});
   F('Outras páginas','gal-note','Nota da página Galeria','[data-view=galeria] .note',{long:1});
-  F('Outras páginas','foot','Texto do rodapé','footer small');
   function richHTML(v){return esc(v).replace(/\*(.+?)\*/g,'<em>$1</em>')}
   function setText(f,v){$$(f.sel).forEach(function(el){if(f.rich)el.innerHTML=richHTML(v);else el.textContent=v;if(el.closest('[data-view=inicio]'))floaty(el)})}
   function initTexts(){textFields.forEach(function(f){var e=$(f.sel);f.def=!e?'':f.rich?e.innerHTML.replace(/<em>(.*?)<\/em>/g,'*$1*'):e.textContent.trim();if(texts[f.id])setText(f,texts[f.id])})}
